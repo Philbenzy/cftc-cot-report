@@ -103737,75 +103737,67 @@
   "copper_curve": {
     "snapshot": [
       {
-        "month": "2026-11",
-        "price": 5.461,
-        "contract": "HGX26.CMX"
-      },
-      {
         "month": "2026-12",
-        "price": 5.465,
+        "price": 5.517,
         "contract": "HGZ26.CMX"
       },
       {
         "month": "2027-01",
-        "price": 5.4955,
+        "price": 5.5485,
         "contract": "HGF27.CMX"
       },
       {
         "month": "2027-02",
-        "price": 5.5235,
+        "price": 5.574,
         "contract": "HGG27.CMX"
       },
       {
         "month": "2027-03",
-        "price": 5.551,
+        "price": 5.6005,
         "contract": "HGH27.CMX"
       },
       {
         "month": "2027-04",
-        "price": 5.583,
+        "price": 5.628,
         "contract": "HGJ27.CMX"
       },
       {
         "month": "2027-05",
-        "price": 5.608,
+        "price": 5.6555,
         "contract": "HGK27.CMX"
       },
       {
         "month": "2027-06",
-        "price": 5.631,
+        "price": 5.682,
         "contract": "HGM27.CMX"
       },
       {
         "month": "2027-07",
-        "price": 5.6475,
+        "price": 5.7115,
         "contract": "HGN27.CMX"
       },
       {
         "month": "2027-08",
-        "price": 5.685,
+        "price": 5.7395,
         "contract": "HGQ27.CMX"
       },
       {
         "month": "2027-09",
-        "price": 5.697,
+        "price": 5.7685,
         "contract": "HGU27.CMX"
       },
       {
         "month": "2027-10",
-        "price": 5.7585,
+        "price": 5.8015,
         "contract": "HGV27.CMX"
+      },
+      {
+        "month": "2027-11",
+        "price": 5.83,
+        "contract": "HGX27.CMX"
       }
     ],
     "spread_history": [
-      {
-        "date": "2023-10-27",
-        "m1_price": 3.8085,
-        "m3_price": 3.8035,
-        "m1_contract": "HGZ26",
-        "m3_contract": "HGK27",
-        "spread": 0.005
-      },
       {
         "date": "2023-11-03",
         "m1_price": 3.8575,
@@ -105080,11 +105072,19 @@
       },
       {
         "date": "2026-11-20",
-        "m1_price": 5.465,
-        "m3_price": 5.608,
+        "m1_price": 5.485,
+        "m3_price": 5.6255,
         "m1_contract": "HGZ26",
         "m3_contract": "HGK27",
-        "spread": -0.143
+        "spread": -0.1405
+      },
+      {
+        "date": "2026-11-27",
+        "m1_price": 5.517,
+        "m3_price": 5.6555,
+        "m1_contract": "HGZ26",
+        "m3_contract": "HGK27",
+        "spread": -0.1385
       }
     ]
   },
@@ -105092,62 +105092,62 @@
     "snapshot": [
       {
         "month": "2026-12",
-        "price": 95010.0,
+        "price": 95980.0,
         "contract": "CU2612"
       },
       {
         "month": "2027-01",
-        "price": 92400.0,
+        "price": 93660.0,
         "contract": "CU2701"
       },
       {
         "month": "2027-02",
-        "price": 91700.0,
+        "price": 93390.0,
         "contract": "CU2702"
       },
       {
         "month": "2027-03",
-        "price": 91460.0,
+        "price": 93450.0,
         "contract": "CU2703"
       },
       {
         "month": "2027-04",
-        "price": 91440.0,
+        "price": 93480.0,
         "contract": "CU2704"
       },
       {
         "month": "2027-05",
-        "price": 91270.0,
+        "price": 93400.0,
         "contract": "CU2705"
       },
       {
         "month": "2027-06",
-        "price": 91270.0,
+        "price": 93360.0,
         "contract": "CU2706"
       },
       {
         "month": "2027-07",
-        "price": 91180.0,
+        "price": 93360.0,
         "contract": "CU2707"
       },
       {
         "month": "2027-08",
-        "price": 91170.0,
+        "price": 93320.0,
         "contract": "CU2708"
       },
       {
         "month": "2027-09",
-        "price": 90930.0,
+        "price": 93140.0,
         "contract": "CU2709"
       },
       {
         "month": "2027-10",
-        "price": 90830.0,
+        "price": 93030.0,
         "contract": "CU2710"
       },
       {
         "month": "2027-11",
-        "price": 90810.0,
+        "price": 92840.0,
         "contract": "CU2711"
       }
     ],
@@ -106775,6 +106775,14 @@
         "m1_contract": "CU2612",
         "m3_contract": "CU2706",
         "spread": 3740.0
+      },
+      {
+        "date": "2026-11-27",
+        "m1_price": 95980.0,
+        "m3_price": 93360.0,
+        "m1_contract": "CU2612",
+        "m3_contract": "CU2706",
+        "spread": 2620.0
       }
     ],
     "inventory_history": [
@@ -106955,7 +106963,7 @@
       }
     ]
   },
-  "updated_at": "2026-11-21 03:45:51",
+  "updated_at": "2026-11-28 04:32:42",
   "gvz": [
     {
       "date": "2023-01-03",
@@ -107971,6 +107979,11 @@
       "date": "2026-11-17",
       "close": 26.46,
       "gld_volume": 49129000
+    },
+    {
+      "date": "2026-11-24",
+      "close": 33.64,
+      "gld_volume": 70198000
     }
   ],
   "ovx": [
@@ -108988,6 +109001,11 @@
       "date": "2026-11-17",
       "close": 49.9,
       "uso_volume": 17456100
+    },
+    {
+      "date": "2026-11-24",
+      "close": 49.39,
+      "uso_volume": 18668700
     }
   ]
 }
