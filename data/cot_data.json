@@ -4,34 +4,16 @@
       "name": "黄金",
       "name_en": "GOLD (COMEX)",
       "summary": {
-        "latest_date": "2026-12-01",
-        "mm_net": 92562,
-        "prod_net": 791,
-        "open_interest": 511186,
-        "mm_net_change": -7962,
-        "prod_net_change": 6861,
-        "oi_change": -10560,
-        "long_short_ratio": 4.22
+        "latest_date": "2026-12-08",
+        "mm_net": 101971,
+        "prod_net": 1473,
+        "open_interest": 524503,
+        "mm_net_change": 9409,
+        "prod_net_change": 682,
+        "oi_change": 13317,
+        "long_short_ratio": 5.22
       },
       "weekly_data": [
-        {
-          "date": "2023-12-12",
-          "mm_long": 161389,
-          "mm_short": 50005,
-          "mm_spreading": 51902,
-          "prod_long": 24528,
-          "prod_short": 66202,
-          "other_long": 112904,
-          "other_short": 35378,
-          "open_interest": 659677,
-          "mm_net": 111384,
-          "prod_net": -41674,
-          "other_net": 77526,
-          "mm_net_change": 0,
-          "prod_net_change": 0,
-          "other_net_change": 0,
-          "oi_change": 0
-        },
         {
           "date": "2023-12-19",
           "mm_long": 177020,
@@ -45,10 +27,10 @@
           "mm_net": 131749,
           "prod_net": -44834,
           "other_net": 77146,
-          "mm_net_change": 20365,
-          "prod_net_change": -3160,
-          "other_net_change": -380,
-          "oi_change": 42500
+          "mm_net_change": 0,
+          "prod_net_change": 0,
+          "other_net_change": 0,
+          "oi_change": 0
         },
         {
           "date": "2023-12-26",
@@ -2821,6 +2803,24 @@
           "prod_net_change": 6861,
           "other_net_change": 1433,
           "oi_change": -10560
+        },
+        {
+          "date": "2026-12-08",
+          "mm_long": 126159,
+          "mm_short": 24188,
+          "mm_spreading": 52951,
+          "prod_long": 16979,
+          "prod_short": 15506,
+          "other_long": 77978,
+          "other_short": 23494,
+          "open_interest": 524503,
+          "mm_net": 101971,
+          "prod_net": 1473,
+          "other_net": 54484,
+          "mm_net_change": 9409,
+          "prod_net_change": 682,
+          "other_net_change": 2189,
+          "oi_change": 13317
         }
       ]
     },
@@ -2828,34 +2828,16 @@
       "name": "白银",
       "name_en": "SILVER (COMEX)",
       "summary": {
-        "latest_date": "2026-12-01",
-        "mm_net": -2670,
-        "prod_net": -11089,
-        "open_interest": 128886,
-        "mm_net_change": 93,
-        "prod_net_change": -497,
-        "oi_change": -6392,
-        "long_short_ratio": 0.85
+        "latest_date": "2026-12-08",
+        "mm_net": -4839,
+        "prod_net": -10377,
+        "open_interest": 137683,
+        "mm_net_change": -2169,
+        "prod_net_change": 712,
+        "oi_change": 8797,
+        "long_short_ratio": 0.75
       },
       "weekly_data": [
-        {
-          "date": "2023-12-12",
-          "mm_long": 33804,
-          "mm_short": 24880,
-          "mm_spreading": 9987,
-          "prod_long": 6560,
-          "prod_short": 39993,
-          "other_long": 19513,
-          "other_short": 2984,
-          "open_interest": 157963,
-          "mm_net": 8924,
-          "prod_net": -33433,
-          "other_net": 16529,
-          "mm_net_change": 0,
-          "prod_net_change": 0,
-          "other_net_change": 0,
-          "oi_change": 0
-        },
         {
           "date": "2023-12-19",
           "mm_long": 36285,
@@ -2869,10 +2851,10 @@
           "mm_net": 16222,
           "prod_net": -35686,
           "other_net": 12745,
-          "mm_net_change": 7298,
-          "prod_net_change": -2253,
-          "other_net_change": -3784,
-          "oi_change": -3618
+          "mm_net_change": 0,
+          "prod_net_change": 0,
+          "other_net_change": 0,
+          "oi_change": 0
         },
         {
           "date": "2023-12-26",
@@ -5645,6 +5627,24 @@
           "prod_net_change": -497,
           "other_net_change": -1598,
           "oi_change": -6392
+        },
+        {
+          "date": "2026-12-08",
+          "mm_long": 14195,
+          "mm_short": 19034,
+          "mm_spreading": 20583,
+          "prod_long": 4451,
+          "prod_short": 14828,
+          "other_long": 16915,
+          "other_short": 3031,
+          "open_interest": 137683,
+          "mm_net": -4839,
+          "prod_net": -10377,
+          "other_net": 13884,
+          "mm_net_change": -2169,
+          "prod_net_change": 712,
+          "other_net_change": -303,
+          "oi_change": 8797
         }
       ]
     },
@@ -5652,34 +5652,16 @@
       "name": "铜",
       "name_en": "COPPER (COMEX)",
       "summary": {
-        "latest_date": "2026-12-01",
-        "mm_net": 18215,
-        "prod_net": -28770,
-        "open_interest": 308034,
-        "mm_net_change": -4933,
-        "prod_net_change": -1018,
-        "oi_change": -5496,
-        "long_short_ratio": 1.72
+        "latest_date": "2026-12-08",
+        "mm_net": 23961,
+        "prod_net": -22047,
+        "open_interest": 309439,
+        "mm_net_change": 5746,
+        "prod_net_change": 6723,
+        "oi_change": 1405,
+        "long_short_ratio": 2.05
       },
       "weekly_data": [
-        {
-          "date": "2023-12-12",
-          "mm_long": 53424,
-          "mm_short": 46558,
-          "mm_spreading": 25180,
-          "prod_long": 23764,
-          "prod_short": 48565,
-          "other_long": 11957,
-          "other_short": 22660,
-          "open_interest": 190972,
-          "mm_net": 6866,
-          "prod_net": -24801,
-          "other_net": -10703,
-          "mm_net_change": 0,
-          "prod_net_change": 0,
-          "other_net_change": 0,
-          "oi_change": 0
-        },
         {
           "date": "2023-12-19",
           "mm_long": 62051,
@@ -5693,10 +5675,10 @@
           "mm_net": 16214,
           "prod_net": -33043,
           "other_net": -10500,
-          "mm_net_change": 9348,
-          "prod_net_change": -8242,
-          "other_net_change": 203,
-          "oi_change": 17764
+          "mm_net_change": 0,
+          "prod_net_change": 0,
+          "other_net_change": 0,
+          "oi_change": 0
         },
         {
           "date": "2023-12-26",
@@ -8469,6 +8451,24 @@
           "prod_net_change": -1018,
           "other_net_change": 2896,
           "oi_change": -5496
+        },
+        {
+          "date": "2026-12-08",
+          "mm_long": 46789,
+          "mm_short": 22828,
+          "mm_spreading": 45491,
+          "prod_long": 69700,
+          "prod_short": 91747,
+          "other_long": 17621,
+          "other_short": 29769,
+          "open_interest": 309439,
+          "mm_net": 23961,
+          "prod_net": -22047,
+          "other_net": -12148,
+          "mm_net_change": 5746,
+          "prod_net_change": 6723,
+          "other_net_change": -2119,
+          "oi_change": 1405
         }
       ]
     },
@@ -8476,34 +8476,16 @@
       "name": "铂金",
       "name_en": "PLATINUM (NYMEX)",
       "summary": {
-        "latest_date": "2026-12-01",
-        "mm_net": -5606,
-        "prod_net": -1419,
-        "open_interest": 112537,
-        "mm_net_change": -3025,
-        "prod_net_change": -449,
-        "oi_change": 5294,
-        "long_short_ratio": 0.77
+        "latest_date": "2026-12-08",
+        "mm_net": -6768,
+        "prod_net": -1593,
+        "open_interest": 117246,
+        "mm_net_change": -1162,
+        "prod_net_change": -174,
+        "oi_change": 4709,
+        "long_short_ratio": 0.74
       },
       "weekly_data": [
-        {
-          "date": "2023-12-12",
-          "mm_long": 24578,
-          "mm_short": 24785,
-          "mm_spreading": 5968,
-          "prod_long": 3983,
-          "prod_short": 27536,
-          "other_long": 12797,
-          "other_short": 3749,
-          "open_interest": 78529,
-          "mm_net": -207,
-          "prod_net": -23553,
-          "other_net": 9048,
-          "mm_net_change": 0,
-          "prod_net_change": 0,
-          "other_net_change": 0,
-          "oi_change": 0
-        },
         {
           "date": "2023-12-19",
           "mm_long": 29892,
@@ -8517,10 +8499,10 @@
           "mm_net": 11816,
           "prod_net": -27413,
           "other_net": 7289,
-          "mm_net_change": 12023,
-          "prod_net_change": -3860,
-          "other_net_change": -1759,
-          "oi_change": 283
+          "mm_net_change": 0,
+          "prod_net_change": 0,
+          "other_net_change": 0,
+          "oi_change": 0
         },
         {
           "date": "2023-12-26",
@@ -11293,6 +11275,24 @@
           "prod_net_change": -449,
           "other_net_change": 1249,
           "oi_change": 5294
+        },
+        {
+          "date": "2026-12-08",
+          "mm_long": 19264,
+          "mm_short": 26032,
+          "mm_spreading": 14568,
+          "prod_long": 11880,
+          "prod_short": 13473,
+          "other_long": 12252,
+          "other_short": 2410,
+          "open_interest": 117246,
+          "mm_net": -6768,
+          "prod_net": -1593,
+          "other_net": 9842,
+          "mm_net_change": -1162,
+          "prod_net_change": -174,
+          "other_net_change": 163,
+          "oi_change": 4709
         }
       ]
     },
@@ -11300,34 +11300,16 @@
       "name": "钯金",
       "name_en": "PALLADIUM (NYMEX)",
       "summary": {
-        "latest_date": "2026-12-01",
-        "mm_net": -17488,
-        "prod_net": 2476,
-        "open_interest": 29620,
-        "mm_net_change": -974,
-        "prod_net_change": -257,
-        "oi_change": -1904,
-        "long_short_ratio": 0.21
+        "latest_date": "2026-12-08",
+        "mm_net": -16193,
+        "prod_net": 2401,
+        "open_interest": 28442,
+        "mm_net_change": 1295,
+        "prod_net_change": -75,
+        "oi_change": -1178,
+        "long_short_ratio": 0.22
       },
       "weekly_data": [
-        {
-          "date": "2023-12-12",
-          "mm_long": 4298,
-          "mm_short": 14307,
-          "mm_spreading": 1618,
-          "prod_long": 4057,
-          "prod_short": 1212,
-          "other_long": 891,
-          "other_short": 1597,
-          "open_interest": 21542,
-          "mm_net": -10009,
-          "prod_net": 2845,
-          "other_net": -706,
-          "mm_net_change": 0,
-          "prod_net_change": 0,
-          "other_net_change": 0,
-          "oi_change": 0
-        },
         {
           "date": "2023-12-19",
           "mm_long": 3931,
@@ -11341,10 +11323,10 @@
           "mm_net": -6535,
           "prod_net": 2203,
           "other_net": -1738,
-          "mm_net_change": 3474,
-          "prod_net_change": -642,
-          "other_net_change": -1032,
-          "oi_change": -3926
+          "mm_net_change": 0,
+          "prod_net_change": 0,
+          "other_net_change": 0,
+          "oi_change": 0
         },
         {
           "date": "2023-12-26",
@@ -14117,6 +14099,24 @@
           "prod_net_change": -257,
           "other_net_change": 849,
           "oi_change": -1904
+        },
+        {
+          "date": "2026-12-08",
+          "mm_long": 4688,
+          "mm_short": 20881,
+          "mm_spreading": 1071,
+          "prod_long": 3432,
+          "prod_short": 1031,
+          "other_long": 5469,
+          "other_short": 1672,
+          "open_interest": 28442,
+          "mm_net": -16193,
+          "prod_net": 2401,
+          "other_net": 3797,
+          "mm_net_change": 1295,
+          "prod_net_change": -75,
+          "other_net_change": -361,
+          "oi_change": -1178
         }
       ]
     },
@@ -14124,34 +14124,16 @@
       "name": "微型黄金",
       "name_en": "MICRO GOLD (COMEX)",
       "summary": {
-        "latest_date": "2026-12-01",
-        "mm_net": -610,
+        "latest_date": "2026-12-08",
+        "mm_net": -961,
         "prod_net": 245,
-        "open_interest": 63141,
-        "mm_net_change": -735,
+        "open_interest": 63301,
+        "mm_net_change": -351,
         "prod_net_change": 0,
-        "oi_change": -60938,
-        "long_short_ratio": 0.45
+        "oi_change": 160,
+        "long_short_ratio": 0.0
       },
       "weekly_data": [
-        {
-          "date": "2023-04-25",
-          "mm_long": 295,
-          "mm_short": 0,
-          "mm_spreading": 0,
-          "prod_long": 0,
-          "prod_short": 353,
-          "other_long": 5239,
-          "other_short": 4775,
-          "open_interest": 23780,
-          "mm_net": 295,
-          "prod_net": -353,
-          "other_net": 464,
-          "mm_net_change": 0,
-          "prod_net_change": 0,
-          "other_net_change": 0,
-          "oi_change": 0
-        },
         {
           "date": "2023-05-02",
           "mm_long": 318,
@@ -14165,10 +14147,10 @@
           "mm_net": -35,
           "prod_net": -398,
           "other_net": 2615,
-          "mm_net_change": -330,
-          "prod_net_change": -45,
-          "other_net_change": 2151,
-          "oi_change": 642
+          "mm_net_change": 0,
+          "prod_net_change": 0,
+          "other_net_change": 0,
+          "oi_change": 0
         },
         {
           "date": "2023-08-29",
@@ -16941,6 +16923,24 @@
           "prod_net_change": 0,
           "other_net_change": -16682,
           "oi_change": -60938
+        },
+        {
+          "date": "2026-12-08",
+          "mm_long": 0,
+          "mm_short": 961,
+          "mm_spreading": 0,
+          "prod_long": 245,
+          "prod_short": 0,
+          "other_long": 20843,
+          "other_short": 39707,
+          "open_interest": 63301,
+          "mm_net": -961,
+          "prod_net": 245,
+          "other_net": -18864,
+          "mm_net_change": -351,
+          "prod_net_change": 0,
+          "other_net_change": 2246,
+          "oi_change": 160
         }
       ]
     },
@@ -16948,34 +16948,16 @@
       "name": "铝",
       "name_en": "ALUMINUM MWP (COMEX)",
       "summary": {
-        "latest_date": "2026-12-01",
-        "mm_net": -1305,
-        "prod_net": -11698,
-        "open_interest": 31930,
-        "mm_net_change": -22,
-        "prod_net_change": 44,
-        "oi_change": 161,
+        "latest_date": "2026-12-08",
+        "mm_net": -1321,
+        "prod_net": -9634,
+        "open_interest": 29210,
+        "mm_net_change": -16,
+        "prod_net_change": 2064,
+        "oi_change": -2720,
         "long_short_ratio": 0.0
       },
       "weekly_data": [
-        {
-          "date": "2023-12-12",
-          "mm_long": 0,
-          "mm_short": 479,
-          "mm_spreading": 0,
-          "prod_long": 7300,
-          "prod_short": 26700,
-          "other_long": 6226,
-          "other_short": 0,
-          "open_interest": 29731,
-          "mm_net": -479,
-          "prod_net": -19400,
-          "other_net": 6226,
-          "mm_net_change": 0,
-          "prod_net_change": 0,
-          "other_net_change": 0,
-          "oi_change": 0
-        },
         {
           "date": "2023-12-19",
           "mm_long": 0,
@@ -16989,10 +16971,10 @@
           "mm_net": -534,
           "prod_net": -19611,
           "other_net": 6359,
-          "mm_net_change": -55,
-          "prod_net_change": -211,
-          "other_net_change": 133,
-          "oi_change": 1002
+          "mm_net_change": 0,
+          "prod_net_change": 0,
+          "other_net_change": 0,
+          "oi_change": 0
         },
         {
           "date": "2023-12-26",
@@ -19765,6 +19747,24 @@
           "prod_net_change": 44,
           "other_net_change": -39,
           "oi_change": 161
+        },
+        {
+          "date": "2026-12-08",
+          "mm_long": 0,
+          "mm_short": 1321,
+          "mm_spreading": 136,
+          "prod_long": 8417,
+          "prod_short": 18051,
+          "other_long": 2927,
+          "other_short": 4028,
+          "open_interest": 29210,
+          "mm_net": -1321,
+          "prod_net": -9634,
+          "other_net": -1101,
+          "mm_net_change": -16,
+          "prod_net_change": 2064,
+          "other_net_change": -74,
+          "oi_change": -2720
         }
       ]
     },
@@ -19772,34 +19772,16 @@
       "name": "钴",
       "name_en": "COBALT (COMEX)",
       "summary": {
-        "latest_date": "2026-12-01",
-        "mm_net": -1,
-        "prod_net": -1083,
-        "open_interest": 16382,
-        "mm_net_change": -189,
-        "prod_net_change": -96,
-        "oi_change": -69,
-        "long_short_ratio": 1.0
+        "latest_date": "2026-12-08",
+        "mm_net": 56,
+        "prod_net": -1059,
+        "open_interest": 14821,
+        "mm_net_change": 57,
+        "prod_net_change": 24,
+        "oi_change": -1561,
+        "long_short_ratio": 1.03
       },
       "weekly_data": [
-        {
-          "date": "2023-12-12",
-          "mm_long": 6418,
-          "mm_short": 832,
-          "mm_spreading": 42,
-          "prod_long": 1153,
-          "prod_short": 3975,
-          "other_long": 4507,
-          "other_short": 14312,
-          "open_interest": 19719,
-          "mm_net": 5586,
-          "prod_net": -2822,
-          "other_net": -9805,
-          "mm_net_change": 0,
-          "prod_net_change": 0,
-          "other_net_change": 0,
-          "oi_change": 0
-        },
         {
           "date": "2023-12-19",
           "mm_long": 6508,
@@ -19813,10 +19795,10 @@
           "mm_net": 5602,
           "prod_net": -2869,
           "other_net": -9785,
-          "mm_net_change": 16,
-          "prod_net_change": -47,
-          "other_net_change": 20,
-          "oi_change": 173
+          "mm_net_change": 0,
+          "prod_net_change": 0,
+          "other_net_change": 0,
+          "oi_change": 0
         },
         {
           "date": "2023-12-26",
@@ -22589,6 +22571,24 @@
           "prod_net_change": -96,
           "other_net_change": 205,
           "oi_change": -69
+        },
+        {
+          "date": "2026-12-08",
+          "mm_long": 1784,
+          "mm_short": 1728,
+          "mm_spreading": 2899,
+          "prod_long": 3492,
+          "prod_short": 4551,
+          "other_long": 1487,
+          "other_short": 2098,
+          "open_interest": 14821,
+          "mm_net": 56,
+          "prod_net": -1059,
+          "other_net": -611,
+          "mm_net_change": 57,
+          "prod_net_change": 24,
+          "other_net_change": 201,
+          "oi_change": -1561
         }
       ]
     },
@@ -22596,34 +22596,16 @@
       "name": "WTI原油",
       "name_en": "WTI CRUDE OIL (NYMEX)",
       "summary": {
-        "latest_date": "2026-12-01",
-        "mm_net": 60800,
-        "prod_net": 391907,
-        "open_interest": 2334920,
-        "mm_net_change": 3236,
-        "prod_net_change": 10329,
-        "oi_change": 17393,
-        "long_short_ratio": 1.71
+        "latest_date": "2026-12-08",
+        "mm_net": 44417,
+        "prod_net": 387205,
+        "open_interest": 2352514,
+        "mm_net_change": -16383,
+        "prod_net_change": -4702,
+        "oi_change": 17594,
+        "long_short_ratio": 1.44
       },
       "weekly_data": [
-        {
-          "date": "2023-12-12",
-          "mm_long": 201166,
-          "mm_short": 127956,
-          "mm_spreading": 415371,
-          "prod_long": 548189,
-          "prod_short": 394138,
-          "other_long": 154394,
-          "other_short": 33113,
-          "open_interest": 2159258,
-          "mm_net": 73210,
-          "prod_net": 154051,
-          "other_net": 121281,
-          "mm_net_change": 0,
-          "prod_net_change": 0,
-          "other_net_change": 0,
-          "oi_change": 0
-        },
         {
           "date": "2023-12-19",
           "mm_long": 205001,
@@ -22637,10 +22619,10 @@
           "mm_net": 109723,
           "prod_net": 153020,
           "other_net": 103937,
-          "mm_net_change": 36513,
-          "prod_net_change": -1031,
-          "other_net_change": -17344,
-          "oi_change": -121323
+          "mm_net_change": 0,
+          "prod_net_change": 0,
+          "other_net_change": 0,
+          "oi_change": 0
         },
         {
           "date": "2023-12-26",
@@ -25413,6 +25395,24 @@
           "prod_net_change": 10329,
           "other_net_change": -13734,
           "oi_change": 17393
+        },
+        {
+          "date": "2026-12-08",
+          "mm_long": 146451,
+          "mm_short": 102034,
+          "mm_spreading": 406306,
+          "prod_long": 689921,
+          "prod_short": 302716,
+          "other_long": 154464,
+          "other_short": 67993,
+          "open_interest": 2352514,
+          "mm_net": 44417,
+          "prod_net": 387205,
+          "other_net": 86471,
+          "mm_net_change": -16383,
+          "prod_net_change": -4702,
+          "other_net_change": 16155,
+          "oi_change": 17594
         }
       ]
     },
@@ -25420,34 +25420,16 @@
       "name": "棕榈油",
       "name_en": "PALM OIL (CME)",
       "summary": {
-        "latest_date": "2026-12-01",
-        "mm_net": -2529,
-        "prod_net": -3416,
-        "open_interest": 41857,
-        "mm_net_change": 8,
-        "prod_net_change": -681,
-        "oi_change": -5005,
+        "latest_date": "2026-12-08",
+        "mm_net": -2689,
+        "prod_net": -2986,
+        "open_interest": 42172,
+        "mm_net_change": -160,
+        "prod_net_change": 430,
+        "oi_change": 315,
         "long_short_ratio": 0.0
       },
       "weekly_data": [
-        {
-          "date": "2023-12-12",
-          "mm_long": 0,
-          "mm_short": 620,
-          "mm_spreading": 200,
-          "prod_long": 28620,
-          "prod_short": 19410,
-          "other_long": 1770,
-          "other_short": 2392,
-          "open_interest": 41290,
-          "mm_net": -620,
-          "prod_net": 9210,
-          "other_net": -622,
-          "mm_net_change": 0,
-          "prod_net_change": 0,
-          "other_net_change": 0,
-          "oi_change": 0
-        },
         {
           "date": "2023-12-19",
           "mm_long": 0,
@@ -25461,10 +25443,10 @@
           "mm_net": -780,
           "prod_net": 9150,
           "other_net": -402,
-          "mm_net_change": -160,
-          "prod_net_change": -60,
-          "other_net_change": 220,
-          "oi_change": 310
+          "mm_net_change": 0,
+          "prod_net_change": 0,
+          "other_net_change": 0,
+          "oi_change": 0
         },
         {
           "date": "2023-12-26",
@@ -28237,6 +28219,24 @@
           "prod_net_change": -681,
           "other_net_change": -115,
           "oi_change": -5005
+        },
+        {
+          "date": "2026-12-08",
+          "mm_long": 0,
+          "mm_short": 2689,
+          "mm_spreading": 0,
+          "prod_long": 33917,
+          "prod_short": 36903,
+          "other_long": 1340,
+          "other_short": 0,
+          "open_interest": 42172,
+          "mm_net": -2689,
+          "prod_net": -2986,
+          "other_net": 1340,
+          "mm_net_change": -160,
+          "prod_net_change": 430,
+          "other_net_change": 40,
+          "oi_change": 315
         }
       ]
     },
@@ -28244,34 +28244,16 @@
       "name": "玉米",
       "name_en": "CORN (CBOT)",
       "summary": {
-        "latest_date": "2026-12-01",
-        "mm_net": -108370,
-        "prod_net": -285676,
-        "open_interest": 2231256,
-        "mm_net_change": -13478,
-        "prod_net_change": -6597,
-        "oi_change": -29285,
-        "long_short_ratio": 0.67
+        "latest_date": "2026-12-08",
+        "mm_net": -127241,
+        "prod_net": -257971,
+        "open_interest": 2233534,
+        "mm_net_change": -18871,
+        "prod_net_change": 27705,
+        "oi_change": 2278,
+        "long_short_ratio": 0.61
       },
       "weekly_data": [
-        {
-          "date": "2023-12-12",
-          "mm_long": 173618,
-          "mm_short": 325188,
-          "mm_spreading": 196862,
-          "prod_long": 422821,
-          "prod_short": 468476,
-          "other_long": 76651,
-          "other_short": 44516,
-          "open_interest": 1504457,
-          "mm_net": -151570,
-          "prod_net": -45655,
-          "other_net": 32135,
-          "mm_net_change": 0,
-          "prod_net_change": 0,
-          "other_net_change": 0,
-          "oi_change": 0
-        },
         {
           "date": "2023-12-19",
           "mm_long": 170664,
@@ -28285,10 +28267,10 @@
           "mm_net": -180724,
           "prod_net": -18643,
           "other_net": 35638,
-          "mm_net_change": -29154,
-          "prod_net_change": 27012,
-          "other_net_change": 3503,
-          "oi_change": 37192
+          "mm_net_change": 0,
+          "prod_net_change": 0,
+          "other_net_change": 0,
+          "oi_change": 0
         },
         {
           "date": "2023-12-26",
@@ -31061,6 +31043,24 @@
           "prod_net_change": -6597,
           "other_net_change": 26612,
           "oi_change": -29285
+        },
+        {
+          "date": "2026-12-08",
+          "mm_long": 202479,
+          "mm_short": 329720,
+          "mm_spreading": 362939,
+          "prod_long": 559584,
+          "prod_short": 817555,
+          "other_long": 87446,
+          "other_short": 55720,
+          "open_interest": 2233534,
+          "mm_net": -127241,
+          "prod_net": -257971,
+          "other_net": 31726,
+          "mm_net_change": -18871,
+          "prod_net_change": 27705,
+          "other_net_change": -4459,
+          "oi_change": 2278
         }
       ]
     },
@@ -31068,34 +31068,16 @@
       "name": "大豆",
       "name_en": "SOYBEANS (CBOT)",
       "summary": {
-        "latest_date": "2026-12-01",
-        "mm_net": 127402,
-        "prod_net": -207889,
-        "open_interest": 1186724,
-        "mm_net_change": 15681,
-        "prod_net_change": -11376,
-        "oi_change": 7964,
-        "long_short_ratio": 4.76
+        "latest_date": "2026-12-08",
+        "mm_net": 117361,
+        "prod_net": -204444,
+        "open_interest": 1174205,
+        "mm_net_change": -10041,
+        "prod_net_change": 3445,
+        "oi_change": -12519,
+        "long_short_ratio": 4.2
       },
       "weekly_data": [
-        {
-          "date": "2023-12-12",
-          "mm_long": 83281,
-          "mm_short": 52432,
-          "mm_spreading": 110602,
-          "prod_long": 268782,
-          "prod_short": 377926,
-          "other_long": 25183,
-          "other_short": 33574,
-          "open_interest": 849842,
-          "mm_net": 30849,
-          "prod_net": -109144,
-          "other_net": -8391,
-          "mm_net_change": 0,
-          "prod_net_change": 0,
-          "other_net_change": 0,
-          "oi_change": 0
-        },
         {
           "date": "2023-12-19",
           "mm_long": 73229,
@@ -31109,10 +31091,10 @@
           "mm_net": 10266,
           "prod_net": -93982,
           "other_net": -4124,
-          "mm_net_change": -20583,
-          "prod_net_change": 15162,
-          "other_net_change": 4267,
-          "oi_change": -22723
+          "mm_net_change": 0,
+          "prod_net_change": 0,
+          "other_net_change": 0,
+          "oi_change": 0
         },
         {
           "date": "2023-12-26",
@@ -33885,6 +33867,24 @@
           "prod_net_change": -11376,
           "other_net_change": -507,
           "oi_change": 7964
+        },
+        {
+          "date": "2026-12-08",
+          "mm_long": 154017,
+          "mm_short": 36656,
+          "mm_spreading": 167347,
+          "prod_long": 378996,
+          "prod_short": 583440,
+          "other_long": 45221,
+          "other_short": 30797,
+          "open_interest": 1174205,
+          "mm_net": 117361,
+          "prod_net": -204444,
+          "other_net": 14424,
+          "mm_net_change": -10041,
+          "prod_net_change": 3445,
+          "other_net_change": -3789,
+          "oi_change": -12519
         }
       ]
     },
@@ -33892,34 +33892,16 @@
       "name": "豆粕",
       "name_en": "SOYBEAN MEAL (CBOT)",
       "summary": {
-        "latest_date": "2026-12-01",
-        "mm_net": 150741,
-        "prod_net": -283358,
-        "open_interest": 658329,
-        "mm_net_change": 39480,
-        "prod_net_change": -31736,
-        "oi_change": 11050,
-        "long_short_ratio": 9.77
+        "latest_date": "2026-12-08",
+        "mm_net": 150083,
+        "prod_net": -286124,
+        "open_interest": 648778,
+        "mm_net_change": -658,
+        "prod_net_change": -2766,
+        "oi_change": -9551,
+        "long_short_ratio": 9.75
       },
       "weekly_data": [
-        {
-          "date": "2023-12-12",
-          "mm_long": 112850,
-          "mm_short": 20130,
-          "mm_spreading": 61089,
-          "prod_long": 113574,
-          "prod_short": 309804,
-          "other_long": 23118,
-          "other_short": 24675,
-          "open_interest": 565774,
-          "mm_net": 92720,
-          "prod_net": -196230,
-          "other_net": -1557,
-          "mm_net_change": 0,
-          "prod_net_change": 0,
-          "other_net_change": 0,
-          "oi_change": 0
-        },
         {
           "date": "2023-12-19",
           "mm_long": 101375,
@@ -33933,10 +33915,10 @@
           "mm_net": 74856,
           "prod_net": -172059,
           "other_net": -7132,
-          "mm_net_change": -17864,
-          "prod_net_change": 24171,
-          "other_net_change": -5575,
-          "oi_change": -1538
+          "mm_net_change": 0,
+          "prod_net_change": 0,
+          "other_net_change": 0,
+          "oi_change": 0
         },
         {
           "date": "2023-12-26",
@@ -36709,6 +36691,24 @@
           "prod_net_change": -31736,
           "other_net_change": -6401,
           "oi_change": 11050
+        },
+        {
+          "date": "2026-12-08",
+          "mm_long": 167230,
+          "mm_short": 17147,
+          "mm_spreading": 72435,
+          "prod_long": 95027,
+          "prod_short": 381151,
+          "other_long": 30581,
+          "other_short": 17786,
+          "open_interest": 648778,
+          "mm_net": 150083,
+          "prod_net": -286124,
+          "other_net": 12795,
+          "mm_net_change": -658,
+          "prod_net_change": -2766,
+          "other_net_change": -3492,
+          "oi_change": -9551
         }
       ]
     },
@@ -36716,34 +36716,16 @@
       "name": "豆油",
       "name_en": "SOYBEAN OIL (CBOT)",
       "summary": {
-        "latest_date": "2026-12-01",
-        "mm_net": -4168,
-        "prod_net": -101682,
-        "open_interest": 644144,
-        "mm_net_change": 3774,
-        "prod_net_change": -471,
-        "oi_change": 64,
-        "long_short_ratio": 0.95
+        "latest_date": "2026-12-08",
+        "mm_net": -772,
+        "prod_net": -105127,
+        "open_interest": 669286,
+        "mm_net_change": 3396,
+        "prod_net_change": -3445,
+        "oi_change": 25142,
+        "long_short_ratio": 0.99
       },
       "weekly_data": [
-        {
-          "date": "2023-12-12",
-          "mm_long": 48102,
-          "mm_short": 70686,
-          "mm_spreading": 79778,
-          "prod_long": 128463,
-          "prod_short": 225680,
-          "other_long": 34970,
-          "other_short": 21222,
-          "open_interest": 496970,
-          "mm_net": -22584,
-          "prod_net": -97217,
-          "other_net": 13748,
-          "mm_net_change": 0,
-          "prod_net_change": 0,
-          "other_net_change": 0,
-          "oi_change": 0
-        },
         {
           "date": "2023-12-19",
           "mm_long": 44589,
@@ -36757,10 +36739,10 @@
           "mm_net": -31935,
           "prod_net": -88708,
           "other_net": 12327,
-          "mm_net_change": -9351,
-          "prod_net_change": 8509,
-          "other_net_change": -1421,
-          "oi_change": 10432
+          "mm_net_change": 0,
+          "prod_net_change": 0,
+          "other_net_change": 0,
+          "oi_change": 0
         },
         {
           "date": "2023-12-26",
@@ -39533,6 +39515,24 @@
           "prod_net_change": -471,
           "other_net_change": -239,
           "oi_change": 64
+        },
+        {
+          "date": "2026-12-08",
+          "mm_long": 85097,
+          "mm_short": 85869,
+          "mm_spreading": 102704,
+          "prod_long": 199306,
+          "prod_short": 304433,
+          "other_long": 29012,
+          "other_short": 14656,
+          "open_interest": 669286,
+          "mm_net": -772,
+          "prod_net": -105127,
+          "other_net": 14356,
+          "mm_net_change": 3396,
+          "prod_net_change": -3445,
+          "other_net_change": -516,
+          "oi_change": 25142
         }
       ]
     },
@@ -39540,34 +39540,16 @@
       "name": "软红冬小麦",
       "name_en": "WHEAT-SRW (CBOT)",
       "summary": {
-        "latest_date": "2026-12-01",
-        "mm_net": -85003,
-        "prod_net": 5627,
-        "open_interest": 552292,
-        "mm_net_change": -1069,
-        "prod_net_change": -348,
-        "oi_change": 5333,
-        "long_short_ratio": 0.52
+        "latest_date": "2026-12-08",
+        "mm_net": -79245,
+        "prod_net": 8041,
+        "open_interest": 581560,
+        "mm_net_change": 5758,
+        "prod_net_change": 2414,
+        "oi_change": 29268,
+        "long_short_ratio": 0.55
       },
       "weekly_data": [
-        {
-          "date": "2023-12-12",
-          "mm_long": 70548,
-          "mm_short": 140077,
-          "mm_spreading": 64225,
-          "prod_long": 70056,
-          "prod_short": 77427,
-          "other_long": 30902,
-          "other_short": 8208,
-          "open_interest": 409905,
-          "mm_net": -69529,
-          "prod_net": -7371,
-          "other_net": 22694,
-          "mm_net_change": 0,
-          "prod_net_change": 0,
-          "other_net_change": 0,
-          "oi_change": 0
-        },
         {
           "date": "2023-12-19",
           "mm_long": 62858,
@@ -39581,10 +39563,10 @@
           "mm_net": -65032,
           "prod_net": -13074,
           "other_net": 21712,
-          "mm_net_change": 4497,
-          "prod_net_change": -5703,
-          "other_net_change": -982,
-          "oi_change": 2336
+          "mm_net_change": 0,
+          "prod_net_change": 0,
+          "other_net_change": 0,
+          "oi_change": 0
         },
         {
           "date": "2023-12-26",
@@ -42357,6 +42339,24 @@
           "prod_net_change": -348,
           "other_net_change": 6239,
           "oi_change": 5333
+        },
+        {
+          "date": "2026-12-08",
+          "mm_long": 97557,
+          "mm_short": 176802,
+          "mm_spreading": 136184,
+          "prod_long": 95876,
+          "prod_short": 87835,
+          "other_long": 26543,
+          "other_short": 22851,
+          "open_interest": 581560,
+          "mm_net": -79245,
+          "prod_net": 8041,
+          "other_net": 3692,
+          "mm_net_change": 5758,
+          "prod_net_change": 2414,
+          "other_net_change": -8833,
+          "oi_change": 29268
         }
       ]
     },
@@ -42364,34 +42364,16 @@
       "name": "硬红冬小麦",
       "name_en": "WHEAT-HRW (KCBT)",
       "summary": {
-        "latest_date": "2026-12-01",
-        "mm_net": -32737,
-        "prod_net": -35472,
-        "open_interest": 320148,
-        "mm_net_change": -7029,
-        "prod_net_change": 4936,
-        "oi_change": -2456,
-        "long_short_ratio": 0.61
+        "latest_date": "2026-12-08",
+        "mm_net": -37504,
+        "prod_net": -29320,
+        "open_interest": 320330,
+        "mm_net_change": -4767,
+        "prod_net_change": 6152,
+        "oi_change": 182,
+        "long_short_ratio": 0.59
       },
       "weekly_data": [
-        {
-          "date": "2023-12-12",
-          "mm_long": 41210,
-          "mm_short": 71914,
-          "mm_spreading": 45029,
-          "prod_long": 25708,
-          "prod_short": 43347,
-          "other_long": 17018,
-          "other_short": 3573,
-          "open_interest": 211976,
-          "mm_net": -30704,
-          "prod_net": -17639,
-          "other_net": 13445,
-          "mm_net_change": 0,
-          "prod_net_change": 0,
-          "other_net_change": 0,
-          "oi_change": 0
-        },
         {
           "date": "2023-12-19",
           "mm_long": 39299,
@@ -42405,10 +42387,10 @@
           "mm_net": -29242,
           "prod_net": -17589,
           "other_net": 11074,
-          "mm_net_change": 1462,
-          "prod_net_change": 50,
-          "other_net_change": -2371,
-          "oi_change": 130
+          "mm_net_change": 0,
+          "prod_net_change": 0,
+          "other_net_change": 0,
+          "oi_change": 0
         },
         {
           "date": "2023-12-26",
@@ -45181,6 +45163,24 @@
           "prod_net_change": 4936,
           "other_net_change": 4481,
           "oi_change": -2456
+        },
+        {
+          "date": "2026-12-08",
+          "mm_long": 53711,
+          "mm_short": 91215,
+          "mm_spreading": 66779,
+          "prod_long": 53403,
+          "prod_short": 82723,
+          "other_long": 8872,
+          "other_short": 12310,
+          "open_interest": 320330,
+          "mm_net": -37504,
+          "prod_net": -29320,
+          "other_net": -3438,
+          "mm_net_change": -4767,
+          "prod_net_change": 6152,
+          "other_net_change": 814,
+          "oi_change": 182
         }
       ]
     },
@@ -47040,34 +47040,16 @@
       "name": "糙米",
       "name_en": "ROUGH RICE (CBOT)",
       "summary": {
-        "latest_date": "2026-12-01",
-        "mm_net": 3981,
-        "prod_net": -5747,
-        "open_interest": 15910,
-        "mm_net_change": -183,
-        "prod_net_change": 320,
-        "oi_change": -40,
-        "long_short_ratio": 3.85
+        "latest_date": "2026-12-08",
+        "mm_net": 4023,
+        "prod_net": -5637,
+        "open_interest": 15867,
+        "mm_net_change": 42,
+        "prod_net_change": 110,
+        "oi_change": -43,
+        "long_short_ratio": 3.99
       },
       "weekly_data": [
-        {
-          "date": "2023-12-12",
-          "mm_long": 3986,
-          "mm_short": 294,
-          "mm_spreading": 5,
-          "prod_long": 3768,
-          "prod_short": 10748,
-          "other_long": 1224,
-          "other_short": 151,
-          "open_interest": 12767,
-          "mm_net": 3692,
-          "prod_net": -6980,
-          "other_net": 1073,
-          "mm_net_change": 0,
-          "prod_net_change": 0,
-          "other_net_change": 0,
-          "oi_change": 0
-        },
         {
           "date": "2023-12-19",
           "mm_long": 3911,
@@ -47081,10 +47063,10 @@
           "mm_net": 3617,
           "prod_net": -7298,
           "other_net": 1289,
-          "mm_net_change": -75,
-          "prod_net_change": -318,
-          "other_net_change": 216,
-          "oi_change": -205
+          "mm_net_change": 0,
+          "prod_net_change": 0,
+          "other_net_change": 0,
+          "oi_change": 0
         },
         {
           "date": "2023-12-26",
@@ -49857,6 +49839,24 @@
           "prod_net_change": 320,
           "other_net_change": -132,
           "oi_change": -40
+        },
+        {
+          "date": "2026-12-08",
+          "mm_long": 5370,
+          "mm_short": 1347,
+          "mm_spreading": 6,
+          "prod_long": 4994,
+          "prod_short": 10631,
+          "other_long": 1668,
+          "other_short": 960,
+          "open_interest": 15867,
+          "mm_net": 4023,
+          "prod_net": -5637,
+          "other_net": 708,
+          "mm_net_change": 42,
+          "prod_net_change": 110,
+          "other_net_change": 6,
+          "oi_change": -43
         }
       ]
     },
@@ -49864,34 +49864,16 @@
       "name": "糖",
       "name_en": "SUGAR NO.11 (ICE)",
       "summary": {
-        "latest_date": "2026-12-01",
-        "mm_net": 157366,
-        "prod_net": -284760,
-        "open_interest": 1408572,
-        "mm_net_change": 8526,
-        "prod_net_change": -6254,
-        "oi_change": 17808,
-        "long_short_ratio": 2.99
+        "latest_date": "2026-12-08",
+        "mm_net": 135984,
+        "prod_net": -264817,
+        "open_interest": 1391782,
+        "mm_net_change": -21382,
+        "prod_net_change": 19943,
+        "oi_change": -16790,
+        "long_short_ratio": 2.73
       },
       "weekly_data": [
-        {
-          "date": "2023-12-12",
-          "mm_long": 106552,
-          "mm_short": 52438,
-          "mm_spreading": 104064,
-          "prod_long": 362952,
-          "prod_short": 412417,
-          "other_long": 44527,
-          "other_short": 27609,
-          "open_interest": 1066781,
-          "mm_net": 54114,
-          "prod_net": -49465,
-          "other_net": 16918,
-          "mm_net_change": 0,
-          "prod_net_change": 0,
-          "other_net_change": 0,
-          "oi_change": 0
-        },
         {
           "date": "2023-12-19",
           "mm_long": 97466,
@@ -49905,10 +49887,10 @@
           "mm_net": 34635,
           "prod_net": -41770,
           "other_net": 19891,
-          "mm_net_change": -19479,
-          "prod_net_change": 7695,
-          "other_net_change": 2973,
-          "oi_change": -23259
+          "mm_net_change": 0,
+          "prod_net_change": 0,
+          "other_net_change": 0,
+          "oi_change": 0
         },
         {
           "date": "2023-12-26",
@@ -52681,6 +52663,24 @@
           "prod_net_change": -6254,
           "other_net_change": 3048,
           "oi_change": 17808
+        },
+        {
+          "date": "2026-12-08",
+          "mm_long": 214406,
+          "mm_short": 78422,
+          "mm_spreading": 208832,
+          "prod_long": 295269,
+          "prod_short": 560086,
+          "other_long": 57585,
+          "other_short": 58199,
+          "open_interest": 1391782,
+          "mm_net": 135984,
+          "prod_net": -264817,
+          "other_net": -614,
+          "mm_net_change": -21382,
+          "prod_net_change": 19943,
+          "other_net_change": 4800,
+          "oi_change": -16790
         }
       ]
     },
@@ -52688,34 +52688,16 @@
       "name": "咖啡",
       "name_en": "COFFEE C (ICE)",
       "summary": {
-        "latest_date": "2026-12-01",
-        "mm_net": 2660,
-        "prod_net": -13847,
-        "open_interest": 175238,
-        "mm_net_change": -1085,
-        "prod_net_change": 1132,
-        "oi_change": -2305,
-        "long_short_ratio": 1.11
+        "latest_date": "2026-12-08",
+        "mm_net": 1701,
+        "prod_net": -13260,
+        "open_interest": 170580,
+        "mm_net_change": -959,
+        "prod_net_change": 587,
+        "oi_change": -4658,
+        "long_short_ratio": 1.07
       },
       "weekly_data": [
-        {
-          "date": "2023-12-12",
-          "mm_long": 50702,
-          "mm_short": 18153,
-          "mm_spreading": 27311,
-          "prod_long": 46186,
-          "prod_short": 110117,
-          "other_long": 14293,
-          "other_short": 9870,
-          "open_interest": 246884,
-          "mm_net": 32549,
-          "prod_net": -63931,
-          "other_net": 4423,
-          "mm_net_change": 0,
-          "prod_net_change": 0,
-          "other_net_change": 0,
-          "oi_change": 0
-        },
         {
           "date": "2023-12-19",
           "mm_long": 59204,
@@ -52729,10 +52711,10 @@
           "mm_net": 39942,
           "prod_net": -68414,
           "other_net": 7659,
-          "mm_net_change": 7393,
-          "prod_net_change": -4483,
-          "other_net_change": 3236,
-          "oi_change": 23768
+          "mm_net_change": 0,
+          "prod_net_change": 0,
+          "other_net_change": 0,
+          "oi_change": 0
         },
         {
           "date": "2023-12-26",
@@ -55505,6 +55487,24 @@
           "prod_net_change": 1132,
           "other_net_change": -128,
           "oi_change": -2305
+        },
+        {
+          "date": "2026-12-08",
+          "mm_long": 26091,
+          "mm_short": 24390,
+          "mm_spreading": 29914,
+          "prod_long": 38387,
+          "prod_short": 51647,
+          "other_long": 7448,
+          "other_short": 5283,
+          "open_interest": 170580,
+          "mm_net": 1701,
+          "prod_net": -13260,
+          "other_net": 2165,
+          "mm_net_change": -959,
+          "prod_net_change": 587,
+          "other_net_change": 963,
+          "oi_change": -4658
         }
       ]
     },
@@ -55512,34 +55512,16 @@
       "name": "棉花",
       "name_en": "COTTON NO.2 (ICE)",
       "summary": {
-        "latest_date": "2026-12-01",
-        "mm_net": 57831,
-        "prod_net": -114622,
-        "open_interest": 438044,
-        "mm_net_change": 11028,
-        "prod_net_change": -9459,
-        "oi_change": 44561,
-        "long_short_ratio": 6.27
+        "latest_date": "2026-12-08",
+        "mm_net": 70156,
+        "prod_net": -126738,
+        "open_interest": 460906,
+        "mm_net_change": 12325,
+        "prod_net_change": -12116,
+        "oi_change": 22862,
+        "long_short_ratio": 7.76
       },
       "weekly_data": [
-        {
-          "date": "2023-12-12",
-          "mm_long": 42344,
-          "mm_short": 33335,
-          "mm_spreading": 24618,
-          "prod_long": 37610,
-          "prod_short": 85301,
-          "other_long": 23866,
-          "other_short": 16712,
-          "open_interest": 228171,
-          "mm_net": 9009,
-          "prod_net": -47691,
-          "other_net": 7154,
-          "mm_net_change": 0,
-          "prod_net_change": 0,
-          "other_net_change": 0,
-          "oi_change": 0
-        },
         {
           "date": "2023-12-19",
           "mm_long": 38229,
@@ -55553,10 +55535,10 @@
           "mm_net": 1252,
           "prod_net": -42635,
           "other_net": 8135,
-          "mm_net_change": -7757,
-          "prod_net_change": 5056,
-          "other_net_change": 981,
-          "oi_change": -4698
+          "mm_net_change": 0,
+          "prod_net_change": 0,
+          "other_net_change": 0,
+          "oi_change": 0
         },
         {
           "date": "2023-12-26",
@@ -58329,6 +58311,24 @@
           "prod_net_change": -9459,
           "other_net_change": -5779,
           "oi_change": 44561
+        },
+        {
+          "date": "2026-12-08",
+          "mm_long": 80538,
+          "mm_short": 10382,
+          "mm_spreading": 69180,
+          "prod_long": 91847,
+          "prod_short": 218585,
+          "other_long": 26409,
+          "other_short": 20486,
+          "open_interest": 460906,
+          "mm_net": 70156,
+          "prod_net": -126738,
+          "other_net": 5923,
+          "mm_net_change": 12325,
+          "prod_net_change": -12116,
+          "other_net_change": -3515,
+          "oi_change": 22862
         }
       ]
     },
@@ -58336,34 +58336,16 @@
       "name": "可可",
       "name_en": "COCOA (ICE)",
       "summary": {
-        "latest_date": "2026-12-01",
-        "mm_net": -17641,
-        "prod_net": -14756,
-        "open_interest": 196422,
-        "mm_net_change": -230,
-        "prod_net_change": 74,
-        "oi_change": -2500,
-        "long_short_ratio": 0.47
+        "latest_date": "2026-12-08",
+        "mm_net": -16228,
+        "prod_net": -20684,
+        "open_interest": 198412,
+        "mm_net_change": 1413,
+        "prod_net_change": -5928,
+        "oi_change": 1990,
+        "long_short_ratio": 0.51
       },
       "weekly_data": [
-        {
-          "date": "2023-12-12",
-          "mm_long": 98333,
-          "mm_short": 34625,
-          "mm_spreading": 71058,
-          "prod_long": 99232,
-          "prod_short": 156520,
-          "other_long": 14152,
-          "other_short": 13770,
-          "open_interest": 424305,
-          "mm_net": 63708,
-          "prod_net": -57288,
-          "other_net": 382,
-          "mm_net_change": 0,
-          "prod_net_change": 0,
-          "other_net_change": 0,
-          "oi_change": 0
-        },
         {
           "date": "2023-12-19",
           "mm_long": 97960,
@@ -58377,10 +58359,10 @@
           "mm_net": 65068,
           "prod_net": -57473,
           "other_net": 1140,
-          "mm_net_change": 1360,
-          "prod_net_change": -185,
-          "other_net_change": 758,
-          "oi_change": 8001
+          "mm_net_change": 0,
+          "prod_net_change": 0,
+          "other_net_change": 0,
+          "oi_change": 0
         },
         {
           "date": "2023-12-26",
@@ -61153,6 +61135,24 @@
           "prod_net_change": 74,
           "other_net_change": -499,
           "oi_change": -2500
+        },
+        {
+          "date": "2026-12-08",
+          "mm_long": 16774,
+          "mm_short": 33002,
+          "mm_spreading": 28197,
+          "prod_long": 40730,
+          "prod_short": 61414,
+          "other_long": 3977,
+          "other_short": 7000,
+          "open_interest": 198412,
+          "mm_net": -16228,
+          "prod_net": -20684,
+          "other_net": -3023,
+          "mm_net_change": 1413,
+          "prod_net_change": -5928,
+          "other_net_change": 1250,
+          "oi_change": 1990
         }
       ]
     },
@@ -61160,34 +61160,16 @@
       "name": "橙汁",
       "name_en": "OJ (ICE)",
       "summary": {
-        "latest_date": "2026-12-01",
-        "mm_net": -2534,
-        "prod_net": 1656,
-        "open_interest": 12078,
-        "mm_net_change": -405,
-        "prod_net_change": 336,
-        "oi_change": 419,
+        "latest_date": "2026-12-08",
+        "mm_net": -2381,
+        "prod_net": 1639,
+        "open_interest": 12043,
+        "mm_net_change": 153,
+        "prod_net_change": -17,
+        "oi_change": -35,
         "long_short_ratio": 0.47
       },
       "weekly_data": [
-        {
-          "date": "2023-12-12",
-          "mm_long": 3217,
-          "mm_short": 766,
-          "mm_spreading": 161,
-          "prod_long": 2656,
-          "prod_short": 6351,
-          "other_long": 662,
-          "other_short": 792,
-          "open_interest": 12477,
-          "mm_net": 2451,
-          "prod_net": -3695,
-          "other_net": -130,
-          "mm_net_change": 0,
-          "prod_net_change": 0,
-          "other_net_change": 0,
-          "oi_change": 0
-        },
         {
           "date": "2023-12-19",
           "mm_long": 2874,
@@ -61201,10 +61183,10 @@
           "mm_net": 2066,
           "prod_net": -3406,
           "other_net": -185,
-          "mm_net_change": -385,
-          "prod_net_change": 289,
-          "other_net_change": -55,
-          "oi_change": -1079
+          "mm_net_change": 0,
+          "prod_net_change": 0,
+          "other_net_change": 0,
+          "oi_change": 0
         },
         {
           "date": "2023-12-26",
@@ -63977,6 +63959,24 @@
           "prod_net_change": 336,
           "other_net_change": 23,
           "oi_change": 419
+        },
+        {
+          "date": "2026-12-08",
+          "mm_long": 2095,
+          "mm_short": 4476,
+          "mm_spreading": 35,
+          "prod_long": 3942,
+          "prod_short": 2303,
+          "other_long": 1231,
+          "other_short": 1072,
+          "open_interest": 12043,
+          "mm_net": -2381,
+          "prod_net": 1639,
+          "other_net": 159,
+          "mm_net_change": 153,
+          "prod_net_change": -17,
+          "other_net_change": -56,
+          "oi_change": -35
         }
       ]
     },
@@ -63984,34 +63984,16 @@
       "name": "活牛",
       "name_en": "LIVE CATTLE (CME)",
       "summary": {
-        "latest_date": "2026-12-01",
-        "mm_net": 45983,
-        "prod_net": -89097,
-        "open_interest": 414469,
-        "mm_net_change": -1107,
-        "prod_net_change": 3796,
-        "oi_change": 5126,
-        "long_short_ratio": 3.05
+        "latest_date": "2026-12-08",
+        "mm_net": 36702,
+        "prod_net": -81486,
+        "open_interest": 396811,
+        "mm_net_change": -9281,
+        "prod_net_change": 7611,
+        "oi_change": -17658,
+        "long_short_ratio": 2.31
       },
       "weekly_data": [
-        {
-          "date": "2023-12-12",
-          "mm_long": 42949,
-          "mm_short": 20243,
-          "mm_spreading": 50228,
-          "prod_long": 80430,
-          "prod_short": 170956,
-          "other_long": 27857,
-          "other_short": 6549,
-          "open_interest": 370538,
-          "mm_net": 22706,
-          "prod_net": -90526,
-          "other_net": 21308,
-          "mm_net_change": 0,
-          "prod_net_change": 0,
-          "other_net_change": 0,
-          "oi_change": 0
-        },
         {
           "date": "2023-12-19",
           "mm_long": 39434,
@@ -64025,10 +64007,10 @@
           "mm_net": 16884,
           "prod_net": -85899,
           "other_net": 22865,
-          "mm_net_change": -5822,
-          "prod_net_change": 4627,
-          "other_net_change": 1557,
-          "oi_change": 3291
+          "mm_net_change": 0,
+          "prod_net_change": 0,
+          "other_net_change": 0,
+          "oi_change": 0
         },
         {
           "date": "2023-12-26",
@@ -66801,6 +66783,24 @@
           "prod_net_change": 3796,
           "other_net_change": -2370,
           "oi_change": 5126
+        },
+        {
+          "date": "2026-12-08",
+          "mm_long": 64620,
+          "mm_short": 27918,
+          "mm_spreading": 61158,
+          "prod_long": 86783,
+          "prod_short": 168269,
+          "other_long": 13465,
+          "other_short": 19806,
+          "open_interest": 396811,
+          "mm_net": 36702,
+          "prod_net": -81486,
+          "other_net": -6341,
+          "mm_net_change": -9281,
+          "prod_net_change": 7611,
+          "other_net_change": -1090,
+          "oi_change": -17658
         }
       ]
     },
@@ -66808,34 +66808,16 @@
       "name": "饲育牛",
       "name_en": "FEEDER CATTLE (CME)",
       "summary": {
-        "latest_date": "2026-12-01",
-        "mm_net": 7556,
-        "prod_net": -5982,
-        "open_interest": 84277,
-        "mm_net_change": -997,
-        "prod_net_change": 1117,
-        "oi_change": 2135,
-        "long_short_ratio": 1.79
+        "latest_date": "2026-12-08",
+        "mm_net": 3669,
+        "prod_net": -1706,
+        "open_interest": 89721,
+        "mm_net_change": -3887,
+        "prod_net_change": 4276,
+        "oi_change": 5444,
+        "long_short_ratio": 1.31
       },
       "weekly_data": [
-        {
-          "date": "2023-12-12",
-          "mm_long": 8438,
-          "mm_short": 9609,
-          "mm_spreading": 9172,
-          "prod_long": 17585,
-          "prod_short": 12767,
-          "other_long": 3571,
-          "other_short": 8895,
-          "open_interest": 81114,
-          "mm_net": -1171,
-          "prod_net": 4818,
-          "other_net": -5324,
-          "mm_net_change": 0,
-          "prod_net_change": 0,
-          "other_net_change": 0,
-          "oi_change": 0
-        },
         {
           "date": "2023-12-19",
           "mm_long": 7572,
@@ -66849,10 +66831,10 @@
           "mm_net": -1905,
           "prod_net": 5270,
           "other_net": -4620,
-          "mm_net_change": -734,
-          "prod_net_change": 452,
-          "other_net_change": 704,
-          "oi_change": -1110
+          "mm_net_change": 0,
+          "prod_net_change": 0,
+          "other_net_change": 0,
+          "oi_change": 0
         },
         {
           "date": "2023-12-26",
@@ -69625,6 +69607,24 @@
           "prod_net_change": 1117,
           "other_net_change": 96,
           "oi_change": 2135
+        },
+        {
+          "date": "2026-12-08",
+          "mm_long": 15546,
+          "mm_short": 11877,
+          "mm_spreading": 13436,
+          "prod_long": 11646,
+          "prod_short": 13352,
+          "other_long": 2268,
+          "other_short": 8715,
+          "open_interest": 89721,
+          "mm_net": 3669,
+          "prod_net": -1706,
+          "other_net": -6447,
+          "mm_net_change": -3887,
+          "prod_net_change": 4276,
+          "other_net_change": -1949,
+          "oi_change": 5444
         }
       ]
     },
@@ -69632,34 +69632,16 @@
       "name": "瘦猪肉",
       "name_en": "LEAN HOGS (CME)",
       "summary": {
-        "latest_date": "2026-12-01",
-        "mm_net": -48863,
-        "prod_net": -24541,
-        "open_interest": 482109,
-        "mm_net_change": 3097,
-        "prod_net_change": -5843,
-        "oi_change": -10573,
-        "long_short_ratio": 0.62
+        "latest_date": "2026-12-08",
+        "mm_net": -49280,
+        "prod_net": -22942,
+        "open_interest": 470799,
+        "mm_net_change": -417,
+        "prod_net_change": 1599,
+        "oi_change": -11310,
+        "long_short_ratio": 0.59
       },
       "weekly_data": [
-        {
-          "date": "2023-12-12",
-          "mm_long": 36022,
-          "mm_short": 54249,
-          "mm_spreading": 35468,
-          "prod_long": 53379,
-          "prod_short": 85413,
-          "other_long": 17101,
-          "other_short": 5613,
-          "open_interest": 301751,
-          "mm_net": -18227,
-          "prod_net": -32034,
-          "other_net": 11488,
-          "mm_net_change": 0,
-          "prod_net_change": 0,
-          "other_net_change": 0,
-          "oi_change": 0
-        },
         {
           "date": "2023-12-19",
           "mm_long": 38758,
@@ -69673,10 +69655,10 @@
           "mm_net": -8306,
           "prod_net": -38959,
           "other_net": 11636,
-          "mm_net_change": 9921,
-          "prod_net_change": -6925,
-          "other_net_change": 148,
-          "oi_change": -33129
+          "mm_net_change": 0,
+          "prod_net_change": 0,
+          "other_net_change": 0,
+          "oi_change": 0
         },
         {
           "date": "2023-12-26",
@@ -72449,6 +72431,24 @@
           "prod_net_change": -5843,
           "other_net_change": 1539,
           "oi_change": -10573
+        },
+        {
+          "date": "2026-12-08",
+          "mm_long": 72245,
+          "mm_short": 121525,
+          "mm_spreading": 84151,
+          "prod_long": 63956,
+          "prod_short": 86898,
+          "other_long": 22795,
+          "other_short": 28206,
+          "open_interest": 470799,
+          "mm_net": -49280,
+          "prod_net": -22942,
+          "other_net": -5411,
+          "mm_net_change": -417,
+          "prod_net_change": 1599,
+          "other_net_change": 1348,
+          "oi_change": -11310
         }
       ]
     }
@@ -72616,34 +72616,16 @@
       "name": "欧元",
       "name_en": "EURO FX (CME)",
       "summary": {
-        "latest_date": "2026-12-01",
-        "mm_net": -91490,
-        "prod_net": 218988,
-        "open_interest": 1104330,
-        "mm_net_change": -8899,
-        "prod_net_change": 45638,
-        "oi_change": 3100,
-        "long_short_ratio": 0.48
+        "latest_date": "2026-12-08",
+        "mm_net": -117791,
+        "prod_net": 270179,
+        "open_interest": 1054249,
+        "mm_net_change": -26301,
+        "prod_net_change": 51191,
+        "oi_change": -50081,
+        "long_short_ratio": 0.38
       },
       "weekly_data": [
-        {
-          "date": "2023-12-12",
-          "mm_long": 64697,
-          "mm_short": 74789,
-          "mm_spreading": 73522,
-          "prod_long": 479915,
-          "prod_short": 98849,
-          "other_long": 21035,
-          "other_short": 451365,
-          "open_interest": 870985,
-          "mm_net": -10092,
-          "prod_net": 381066,
-          "other_net": -430330,
-          "mm_net_change": 0,
-          "prod_net_change": 0,
-          "other_net_change": 0,
-          "oi_change": 0
-        },
         {
           "date": "2023-12-19",
           "mm_long": 52671,
@@ -72657,10 +72639,10 @@
           "mm_net": -25828,
           "prod_net": 379612,
           "other_net": -406497,
-          "mm_net_change": -15736,
-          "prod_net_change": -1454,
-          "other_net_change": 23833,
-          "oi_change": -84128
+          "mm_net_change": 0,
+          "prod_net_change": 0,
+          "other_net_change": 0,
+          "oi_change": 0
         },
         {
           "date": "2023-12-26",
@@ -75433,6 +75415,24 @@
           "prod_net_change": 45638,
           "other_net_change": -29525,
           "oi_change": 3100
+        },
+        {
+          "date": "2026-12-08",
+          "mm_long": 73290,
+          "mm_short": 191081,
+          "mm_spreading": 135262,
+          "prod_long": 519833,
+          "prod_short": 249654,
+          "other_long": 51856,
+          "other_short": 237976,
+          "open_interest": 1054249,
+          "mm_net": -117791,
+          "prod_net": 270179,
+          "other_net": -186120,
+          "mm_net_change": -26301,
+          "prod_net_change": 51191,
+          "other_net_change": -15088,
+          "oi_change": -50081
         }
       ]
     },
@@ -75440,34 +75440,16 @@
       "name": "英镑",
       "name_en": "BRITISH POUND (CME)",
       "summary": {
-        "latest_date": "2026-12-01",
-        "mm_net": 8713,
-        "prod_net": -89647,
-        "open_interest": 316778,
-        "mm_net_change": -8296,
-        "prod_net_change": 6037,
-        "oi_change": 27097,
-        "long_short_ratio": 1.15
+        "latest_date": "2026-12-08",
+        "mm_net": -938,
+        "prod_net": -57903,
+        "open_interest": 346238,
+        "mm_net_change": -9651,
+        "prod_net_change": 31744,
+        "oi_change": 29460,
+        "long_short_ratio": 0.98
       },
       "weekly_data": [
-        {
-          "date": "2023-12-12",
-          "mm_long": 50260,
-          "mm_short": 36165,
-          "mm_spreading": 36884,
-          "prod_long": 57058,
-          "prod_short": 90538,
-          "other_long": 39451,
-          "other_short": 15317,
-          "open_interest": 274583,
-          "mm_net": 14095,
-          "prod_net": -33480,
-          "other_net": 24134,
-          "mm_net_change": 0,
-          "prod_net_change": 0,
-          "other_net_change": 0,
-          "oi_change": 0
-        },
         {
           "date": "2023-12-19",
           "mm_long": 57558,
@@ -75481,10 +75463,10 @@
           "mm_net": 29949,
           "prod_net": -42979,
           "other_net": 7523,
-          "mm_net_change": 15854,
-          "prod_net_change": -9499,
-          "other_net_change": -16611,
-          "oi_change": -65536
+          "mm_net_change": 0,
+          "prod_net_change": 0,
+          "other_net_change": 0,
+          "oi_change": 0
         },
         {
           "date": "2023-12-26",
@@ -78257,6 +78239,24 @@
           "prod_net_change": 6037,
           "other_net_change": 4622,
           "oi_change": 27097
+        },
+        {
+          "date": "2026-12-08",
+          "mm_long": 56576,
+          "mm_short": 57514,
+          "mm_spreading": 20705,
+          "prod_long": 51543,
+          "prod_short": 109446,
+          "other_long": 135188,
+          "other_short": 56801,
+          "open_interest": 346238,
+          "mm_net": -938,
+          "prod_net": -57903,
+          "other_net": 78387,
+          "mm_net_change": -9651,
+          "prod_net_change": 31744,
+          "other_net_change": -22318,
+          "oi_change": 29460
         }
       ]
     },
@@ -78264,34 +78264,16 @@
       "name": "日元",
       "name_en": "JAPANESE YEN (CME)",
       "summary": {
-        "latest_date": "2026-12-01",
-        "mm_net": -35535,
-        "prod_net": 55329,
-        "open_interest": 501058,
-        "mm_net_change": -21626,
-        "prod_net_change": -36349,
-        "oi_change": -7535,
-        "long_short_ratio": 0.7
+        "latest_date": "2026-12-08",
+        "mm_net": -6109,
+        "prod_net": -27802,
+        "open_interest": 485902,
+        "mm_net_change": 29426,
+        "prod_net_change": -83131,
+        "oi_change": -15156,
+        "long_short_ratio": 0.94
       },
       "weekly_data": [
-        {
-          "date": "2023-12-12",
-          "mm_long": 26676,
-          "mm_short": 92490,
-          "mm_spreading": 47512,
-          "prod_long": 64338,
-          "prod_short": 67409,
-          "other_long": 84505,
-          "other_short": 30101,
-          "open_interest": 297433,
-          "mm_net": -65814,
-          "prod_net": -3071,
-          "other_net": 54404,
-          "mm_net_change": 0,
-          "prod_net_change": 0,
-          "other_net_change": 0,
-          "oi_change": 0
-        },
         {
           "date": "2023-12-19",
           "mm_long": 29152,
@@ -78305,10 +78287,10 @@
           "mm_net": -62251,
           "prod_net": 13704,
           "other_net": 32554,
-          "mm_net_change": 3563,
-          "prod_net_change": 16775,
-          "other_net_change": -21850,
-          "oi_change": -73883
+          "mm_net_change": 0,
+          "prod_net_change": 0,
+          "other_net_change": 0,
+          "oi_change": 0
         },
         {
           "date": "2023-12-26",
@@ -81081,6 +81063,24 @@
           "prod_net_change": -36349,
           "other_net_change": 67636,
           "oi_change": -7535
+        },
+        {
+          "date": "2026-12-08",
+          "mm_long": 88847,
+          "mm_short": 94956,
+          "mm_spreading": 42325,
+          "prod_long": 70183,
+          "prod_short": 97985,
+          "other_long": 113098,
+          "other_short": 131335,
+          "open_interest": 485902,
+          "mm_net": -6109,
+          "prod_net": -27802,
+          "other_net": -18237,
+          "mm_net_change": 29426,
+          "prod_net_change": -83131,
+          "other_net_change": 52120,
+          "oi_change": -15156
         }
       ]
     },
@@ -81088,34 +81088,16 @@
       "name": "澳元",
       "name_en": "AUSTRALIAN DOLLAR (CME)",
       "summary": {
-        "latest_date": "2026-12-01",
-        "mm_net": -1888,
-        "prod_net": -137231,
-        "open_interest": 526977,
-        "mm_net_change": -25790,
-        "prod_net_change": 39712,
-        "oi_change": 3909,
-        "long_short_ratio": 0.97
+        "latest_date": "2026-12-08",
+        "mm_net": -1988,
+        "prod_net": -69981,
+        "open_interest": 542982,
+        "mm_net_change": -100,
+        "prod_net_change": 67250,
+        "oi_change": 16005,
+        "long_short_ratio": 0.96
       },
       "weekly_data": [
-        {
-          "date": "2023-12-12",
-          "mm_long": 17897,
-          "mm_short": 19523,
-          "mm_spreading": 16284,
-          "prod_long": 31006,
-          "prod_short": 105019,
-          "other_long": 99460,
-          "other_short": 24240,
-          "open_interest": 215712,
-          "mm_net": -1626,
-          "prod_net": -74013,
-          "other_net": 75220,
-          "mm_net_change": 0,
-          "prod_net_change": 0,
-          "other_net_change": 0,
-          "oi_change": 0
-        },
         {
           "date": "2023-12-19",
           "mm_long": 23335,
@@ -81129,10 +81111,10 @@
           "mm_net": 2365,
           "prod_net": -64891,
           "other_net": 57084,
-          "mm_net_change": 3991,
-          "prod_net_change": 9122,
-          "other_net_change": -18136,
-          "oi_change": -58450
+          "mm_net_change": 0,
+          "prod_net_change": 0,
+          "other_net_change": 0,
+          "oi_change": 0
         },
         {
           "date": "2023-12-26",
@@ -83905,6 +83887,24 @@
           "prod_net_change": 39712,
           "other_net_change": -12626,
           "oi_change": 3909
+        },
+        {
+          "date": "2026-12-08",
+          "mm_long": 45796,
+          "mm_short": 47784,
+          "mm_spreading": 54739,
+          "prod_long": 63672,
+          "prod_short": 133653,
+          "other_long": 219496,
+          "other_short": 152199,
+          "open_interest": 542982,
+          "mm_net": -1988,
+          "prod_net": -69981,
+          "other_net": 67297,
+          "mm_net_change": -100,
+          "prod_net_change": 67250,
+          "other_net_change": -66594,
+          "oi_change": 16005
         }
       ]
     },
@@ -83912,34 +83912,16 @@
       "name": "加元",
       "name_en": "CANADIAN DOLLAR (CME)",
       "summary": {
-        "latest_date": "2026-12-01",
-        "mm_net": -68617,
-        "prod_net": -26987,
-        "open_interest": 396728,
-        "mm_net_change": 6510,
-        "prod_net_change": -36966,
-        "oi_change": -40376,
-        "long_short_ratio": 0.31
+        "latest_date": "2026-12-08",
+        "mm_net": -59951,
+        "prod_net": -78007,
+        "open_interest": 395321,
+        "mm_net_change": 8666,
+        "prod_net_change": -51020,
+        "oi_change": -1407,
+        "long_short_ratio": 0.37
       },
       "weekly_data": [
-        {
-          "date": "2023-12-12",
-          "mm_long": 9907,
-          "mm_short": 47614,
-          "mm_spreading": 14675,
-          "prod_long": 34922,
-          "prod_short": 84102,
-          "other_long": 105399,
-          "other_short": 20382,
-          "open_interest": 223680,
-          "mm_net": -37707,
-          "prod_net": -49180,
-          "other_net": 85017,
-          "mm_net_change": 0,
-          "prod_net_change": 0,
-          "other_net_change": 0,
-          "oi_change": 0
-        },
         {
           "date": "2023-12-19",
           "mm_long": 17140,
@@ -83953,10 +83935,10 @@
           "mm_net": -51971,
           "prod_net": -27295,
           "other_net": 67552,
-          "mm_net_change": -14264,
-          "prod_net_change": 21885,
-          "other_net_change": -17465,
-          "oi_change": 3512
+          "mm_net_change": 0,
+          "prod_net_change": 0,
+          "other_net_change": 0,
+          "oi_change": 0
         },
         {
           "date": "2023-12-26",
@@ -86729,6 +86711,24 @@
           "prod_net_change": -36966,
           "other_net_change": 30421,
           "oi_change": -40376
+        },
+        {
+          "date": "2026-12-08",
+          "mm_long": 34807,
+          "mm_short": 94758,
+          "mm_spreading": 61476,
+          "prod_long": 36219,
+          "prod_short": 114226,
+          "other_long": 185602,
+          "other_short": 46645,
+          "open_interest": 395321,
+          "mm_net": -59951,
+          "prod_net": -78007,
+          "other_net": 138957,
+          "mm_net_change": 8666,
+          "prod_net_change": -51020,
+          "other_net_change": 39130,
+          "oi_change": -1407
         }
       ]
     },
@@ -86736,34 +86736,16 @@
       "name": "瑞郎",
       "name_en": "SWISS FRANC (CME)",
       "summary": {
-        "latest_date": "2026-12-01",
-        "mm_net": -14335,
-        "prod_net": -14627,
-        "open_interest": 152843,
-        "mm_net_change": 4167,
-        "prod_net_change": -5073,
-        "oi_change": -7913,
+        "latest_date": "2026-12-08",
+        "mm_net": -13912,
+        "prod_net": -26195,
+        "open_interest": 147118,
+        "mm_net_change": 423,
+        "prod_net_change": -11568,
+        "oi_change": -5725,
         "long_short_ratio": 0.39
       },
       "weekly_data": [
-        {
-          "date": "2023-12-12",
-          "mm_long": 7359,
-          "mm_short": 10603,
-          "mm_spreading": 7205,
-          "prod_long": 11799,
-          "prod_short": 19056,
-          "other_long": 22967,
-          "other_short": 9091,
-          "open_interest": 68834,
-          "mm_net": -3244,
-          "prod_net": -7257,
-          "other_net": 13876,
-          "mm_net_change": 0,
-          "prod_net_change": 0,
-          "other_net_change": 0,
-          "oi_change": 0
-        },
         {
           "date": "2023-12-19",
           "mm_long": 7409,
@@ -86777,10 +86759,10 @@
           "mm_net": 33,
           "prod_net": -3686,
           "other_net": 5732,
-          "mm_net_change": 3277,
-          "prod_net_change": 3571,
-          "other_net_change": -8144,
-          "oi_change": -19513
+          "mm_net_change": 0,
+          "prod_net_change": 0,
+          "other_net_change": 0,
+          "oi_change": 0
         },
         {
           "date": "2023-12-26",
@@ -89553,6 +89535,24 @@
           "prod_net_change": -5073,
           "other_net_change": -3018,
           "oi_change": -7913
+        },
+        {
+          "date": "2026-12-08",
+          "mm_long": 8818,
+          "mm_short": 22730,
+          "mm_spreading": 11906,
+          "prod_long": 5371,
+          "prod_short": 31566,
+          "other_long": 86465,
+          "other_short": 33605,
+          "open_interest": 147118,
+          "mm_net": -13912,
+          "prod_net": -26195,
+          "other_net": 52860,
+          "mm_net_change": 423,
+          "prod_net_change": -11568,
+          "other_net_change": 15791,
+          "oi_change": -5725
         }
       ]
     },
@@ -89560,34 +89560,16 @@
       "name": "比特币",
       "name_en": "BITCOIN (CME)",
       "summary": {
-        "latest_date": "2026-12-01",
-        "mm_net": -920,
-        "prod_net": 963,
-        "open_interest": 16676,
-        "mm_net_change": 164,
-        "prod_net_change": -242,
-        "oi_change": -600,
-        "long_short_ratio": 0.85
+        "latest_date": "2026-12-08",
+        "mm_net": -2744,
+        "prod_net": 1938,
+        "open_interest": 19474,
+        "mm_net_change": -1824,
+        "prod_net_change": 975,
+        "oi_change": 2798,
+        "long_short_ratio": 0.67
       },
       "weekly_data": [
-        {
-          "date": "2023-12-12",
-          "mm_long": 3372,
-          "mm_short": 11465,
-          "mm_spreading": 4339,
-          "prod_long": 11552,
-          "prod_short": 0,
-          "other_long": 734,
-          "other_short": 6587,
-          "open_interest": 25080,
-          "mm_net": -8093,
-          "prod_net": 11552,
-          "other_net": -5853,
-          "mm_net_change": 0,
-          "prod_net_change": 0,
-          "other_net_change": 0,
-          "oi_change": 0
-        },
         {
           "date": "2023-12-19",
           "mm_long": 3258,
@@ -89601,10 +89583,10 @@
           "mm_net": -9216,
           "prod_net": 11677,
           "other_net": -5806,
-          "mm_net_change": -1123,
-          "prod_net_change": 125,
-          "other_net_change": 47,
-          "oi_change": 3338
+          "mm_net_change": 0,
+          "prod_net_change": 0,
+          "other_net_change": 0,
+          "oi_change": 0
         },
         {
           "date": "2023-12-26",
@@ -92377,6 +92359,24 @@
           "prod_net_change": -242,
           "other_net_change": 518,
           "oi_change": -600
+        },
+        {
+          "date": "2026-12-08",
+          "mm_long": 5620,
+          "mm_short": 8364,
+          "mm_spreading": 2134,
+          "prod_long": 3361,
+          "prod_short": 1423,
+          "other_long": 4618,
+          "other_short": 1976,
+          "open_interest": 19474,
+          "mm_net": -2744,
+          "prod_net": 1938,
+          "other_net": 2642,
+          "mm_net_change": -1824,
+          "prod_net_change": 975,
+          "other_net_change": 1388,
+          "oi_change": 2798
         }
       ]
     },
@@ -92384,34 +92384,16 @@
       "name": "标普500",
       "name_en": "S&P 500 (CME)",
       "summary": {
-        "latest_date": "2026-12-01",
-        "mm_net": -217247,
-        "prod_net": 931557,
-        "open_interest": 3137454,
-        "mm_net_change": -20209,
-        "prod_net_change": 23351,
-        "oi_change": -214360,
-        "long_short_ratio": 0.47
+        "latest_date": "2026-12-08",
+        "mm_net": -199166,
+        "prod_net": 925527,
+        "open_interest": 3237904,
+        "mm_net_change": 18081,
+        "prod_net_change": -6030,
+        "oi_change": 100450,
+        "long_short_ratio": 0.54
       },
       "weekly_data": [
-        {
-          "date": "2023-12-12",
-          "mm_long": 172891,
-          "mm_short": 530024,
-          "mm_spreading": 1052909,
-          "prod_long": 1138481,
-          "prod_short": 323805,
-          "other_long": 357259,
-          "other_short": 770860,
-          "open_interest": 3978724,
-          "mm_net": -357133,
-          "prod_net": 814676,
-          "other_net": -413601,
-          "mm_net_change": 0,
-          "prod_net_change": 0,
-          "other_net_change": 0,
-          "oi_change": 0
-        },
         {
           "date": "2023-12-19",
           "mm_long": 147580,
@@ -92425,10 +92407,10 @@
           "mm_net": -315019,
           "prod_net": 877125,
           "other_net": -515381,
-          "mm_net_change": 42114,
-          "prod_net_change": 62449,
-          "other_net_change": -101780,
-          "oi_change": -782329
+          "mm_net_change": 0,
+          "prod_net_change": 0,
+          "other_net_change": 0,
+          "oi_change": 0
         },
         {
           "date": "2023-12-26",
@@ -95201,6 +95183,24 @@
           "prod_net_change": 23351,
           "other_net_change": 32202,
           "oi_change": -214360
+        },
+        {
+          "date": "2026-12-08",
+          "mm_long": 234501,
+          "mm_short": 433667,
+          "mm_spreading": 780602,
+          "prod_long": 1130526,
+          "prod_short": 204999,
+          "other_long": 159328,
+          "other_short": 1008904,
+          "open_interest": 3237904,
+          "mm_net": -199166,
+          "prod_net": 925527,
+          "other_net": -849576,
+          "mm_net_change": 18081,
+          "prod_net_change": -6030,
+          "other_net_change": -24994,
+          "oi_change": 100450
         }
       ]
     },
@@ -95208,34 +95208,16 @@
       "name": "纳斯达克100",
       "name_en": "NASDAQ-100 (CME)",
       "summary": {
-        "latest_date": "2026-12-01",
-        "mm_net": -13390,
-        "prod_net": 84829,
-        "open_interest": 377786,
-        "mm_net_change": -11084,
-        "prod_net_change": -4629,
-        "oi_change": -19918,
-        "long_short_ratio": 0.81
+        "latest_date": "2026-12-08",
+        "mm_net": 427,
+        "prod_net": 83570,
+        "open_interest": 358134,
+        "mm_net_change": 13817,
+        "prod_net_change": -1259,
+        "oi_change": -19652,
+        "long_short_ratio": 1.01
       },
       "weekly_data": [
-        {
-          "date": "2023-12-12",
-          "mm_long": 58160,
-          "mm_short": 89229,
-          "mm_spreading": 53706,
-          "prod_long": 100148,
-          "prod_short": 19626,
-          "other_long": 59556,
-          "other_short": 98402,
-          "open_interest": 405126,
-          "mm_net": -31069,
-          "prod_net": 80522,
-          "other_net": -38846,
-          "mm_net_change": 0,
-          "prod_net_change": 0,
-          "other_net_change": 0,
-          "oi_change": 0
-        },
         {
           "date": "2023-12-19",
           "mm_long": 46644,
@@ -95249,10 +95231,10 @@
           "mm_net": -41635,
           "prod_net": 88504,
           "other_net": -44933,
-          "mm_net_change": -10566,
-          "prod_net_change": 7982,
-          "other_net_change": -6087,
-          "oi_change": -82014
+          "mm_net_change": 0,
+          "prod_net_change": 0,
+          "other_net_change": 0,
+          "oi_change": 0
         },
         {
           "date": "2023-12-26",
@@ -98025,6 +98007,24 @@
           "prod_net_change": -4629,
           "other_net_change": 26791,
           "oi_change": -19918
+        },
+        {
+          "date": "2026-12-08",
+          "mm_long": 47530,
+          "mm_short": 47103,
+          "mm_spreading": 44554,
+          "prod_long": 116480,
+          "prod_short": 32910,
+          "other_long": 47626,
+          "other_short": 137159,
+          "open_interest": 358134,
+          "mm_net": 427,
+          "prod_net": 83570,
+          "other_net": -89533,
+          "mm_net_change": 13817,
+          "prod_net_change": -1259,
+          "other_net_change": -6245,
+          "oi_change": -19652
         }
       ]
     },
@@ -98032,34 +98032,16 @@
       "name": "罗素2000",
       "name_en": "RUSSELL 2000 (CME)",
       "summary": {
-        "latest_date": "2026-12-01",
-        "mm_net": -32551,
-        "prod_net": 15334,
-        "open_interest": 465391,
-        "mm_net_change": -22175,
-        "prod_net_change": -4936,
-        "oi_change": -17908,
+        "latest_date": "2026-12-08",
+        "mm_net": -31631,
+        "prod_net": 14689,
+        "open_interest": 461133,
+        "mm_net_change": 920,
+        "prod_net_change": -645,
+        "oi_change": -4258,
         "long_short_ratio": 0.75
       },
       "weekly_data": [
-        {
-          "date": "2023-12-12",
-          "mm_long": 137147,
-          "mm_short": 166988,
-          "mm_spreading": 46899,
-          "prod_long": 205580,
-          "prod_short": 156837,
-          "other_long": 96397,
-          "other_short": 121436,
-          "open_interest": 662621,
-          "mm_net": -29841,
-          "prod_net": 48743,
-          "other_net": -25039,
-          "mm_net_change": 0,
-          "prod_net_change": 0,
-          "other_net_change": 0,
-          "oi_change": 0
-        },
         {
           "date": "2023-12-19",
           "mm_long": 81243,
@@ -98073,10 +98055,10 @@
           "mm_net": -63279,
           "prod_net": 74798,
           "other_net": -39411,
-          "mm_net_change": -33438,
-          "prod_net_change": 26055,
-          "other_net_change": -14372,
-          "oi_change": -135862
+          "mm_net_change": 0,
+          "prod_net_change": 0,
+          "other_net_change": 0,
+          "oi_change": 0
         },
         {
           "date": "2023-12-26",
@@ -100849,6 +100831,24 @@
           "prod_net_change": -4936,
           "other_net_change": 32293,
           "oi_change": -17908
+        },
+        {
+          "date": "2026-12-08",
+          "mm_long": 94848,
+          "mm_short": 126479,
+          "mm_spreading": 33262,
+          "prod_long": 132947,
+          "prod_short": 118258,
+          "other_long": 122374,
+          "other_short": 107502,
+          "open_interest": 461133,
+          "mm_net": -31631,
+          "prod_net": 14689,
+          "other_net": 14872,
+          "mm_net_change": 920,
+          "prod_net_change": -645,
+          "other_net_change": -5855,
+          "oi_change": -4258
         }
       ]
     },
@@ -100856,34 +100856,16 @@
       "name": "VIX",
       "name_en": "VIX (CBOE)",
       "summary": {
-        "latest_date": "2026-12-01",
-        "mm_net": -35622,
-        "prod_net": 56238,
-        "open_interest": 318578,
-        "mm_net_change": 18855,
-        "prod_net_change": 9783,
-        "oi_change": -39058,
-        "long_short_ratio": 0.6
+        "latest_date": "2026-12-08",
+        "mm_net": -23489,
+        "prod_net": 36855,
+        "open_interest": 313662,
+        "mm_net_change": 12133,
+        "prod_net_change": -19383,
+        "oi_change": -4916,
+        "long_short_ratio": 0.71
       },
       "weekly_data": [
-        {
-          "date": "2023-12-12",
-          "mm_long": 79591,
-          "mm_short": 87503,
-          "mm_spreading": 67374,
-          "prod_long": 77119,
-          "prod_short": 90978,
-          "other_long": 60501,
-          "other_short": 48266,
-          "open_interest": 427229,
-          "mm_net": -7912,
-          "prod_net": -13859,
-          "other_net": 12235,
-          "mm_net_change": 0,
-          "prod_net_change": 0,
-          "other_net_change": 0,
-          "oi_change": 0
-        },
         {
           "date": "2023-12-19",
           "mm_long": 88052,
@@ -100897,10 +100879,10 @@
           "mm_net": -4451,
           "prod_net": -8583,
           "other_net": 6368,
-          "mm_net_change": 3461,
-          "prod_net_change": 5276,
-          "other_net_change": -5867,
-          "oi_change": -3057
+          "mm_net_change": 0,
+          "prod_net_change": 0,
+          "other_net_change": 0,
+          "oi_change": 0
         },
         {
           "date": "2023-12-26",
@@ -103673,6 +103655,24 @@
           "prod_net_change": 9783,
           "other_net_change": -33538,
           "oi_change": -39058
+        },
+        {
+          "date": "2026-12-08",
+          "mm_long": 56599,
+          "mm_short": 80088,
+          "mm_spreading": 40904,
+          "prod_long": 79080,
+          "prod_short": 42225,
+          "other_long": 33229,
+          "other_short": 40043,
+          "open_interest": 313662,
+          "mm_net": -23489,
+          "prod_net": 36855,
+          "other_net": -6814,
+          "mm_net_change": 12133,
+          "prod_net_change": -19383,
+          "other_net_change": 11692,
+          "oi_change": -4916
         }
       ]
     }
@@ -103738,74 +103738,61 @@
     "snapshot": [
       {
         "month": "2026-12",
-        "price": 5.572,
+        "price": 5.389,
         "contract": "HGZ26.CMX"
       },
       {
         "month": "2027-01",
-        "price": 5.608,
+        "price": 5.409,
         "contract": "HGF27.CMX"
       },
       {
         "month": "2027-02",
-        "price": 5.6275,
+        "price": 5.4365,
         "contract": "HGG27.CMX"
       },
       {
         "month": "2027-03",
-        "price": 5.6765,
+        "price": 5.464,
         "contract": "HGH27.CMX"
       },
       {
         "month": "2027-04",
-        "price": 5.704,
+        "price": 5.491,
         "contract": "HGJ27.CMX"
       },
       {
         "month": "2027-05",
-        "price": 5.73,
+        "price": 5.518,
         "contract": "HGK27.CMX"
       },
       {
         "month": "2027-06",
-        "price": 5.716,
+        "price": 5.544,
         "contract": "HGM27.CMX"
       },
       {
-        "month": "2027-07",
-        "price": 5.7585,
-        "contract": "HGN27.CMX"
-      },
-      {
         "month": "2027-08",
-        "price": 5.789,
+        "price": 5.5995,
         "contract": "HGQ27.CMX"
       },
       {
         "month": "2027-09",
-        "price": 5.823,
+        "price": 5.6275,
         "contract": "HGU27.CMX"
       },
       {
         "month": "2027-10",
-        "price": 5.852,
+        "price": 5.6565,
         "contract": "HGV27.CMX"
       },
       {
         "month": "2027-11",
-        "price": 5.88,
+        "price": 5.6855,
         "contract": "HGX27.CMX"
       }
     ],
     "spread_history": [
-      {
-        "date": "2023-11-10",
-        "m1_price": 3.8175,
-        "m3_price": 3.8125,
-        "m1_contract": "HGZ26",
-        "m3_contract": "HGK27",
-        "spread": 0.005
-      },
       {
         "date": "2023-11-17",
         "m1_price": 3.9465,
@@ -105080,11 +105067,19 @@
       },
       {
         "date": "2026-12-04",
-        "m1_price": 5.572,
-        "m3_price": 5.73,
+        "m1_price": 5.578,
+        "m3_price": 5.708,
         "m1_contract": "HGZ26",
         "m3_contract": "HGK27",
-        "spread": -0.158
+        "spread": -0.13
+      },
+      {
+        "date": "2026-12-11",
+        "m1_price": 5.389,
+        "m3_price": 5.518,
+        "m1_contract": "HGZ26",
+        "m3_contract": "HGK27",
+        "spread": -0.129
       }
     ]
   },
@@ -105092,62 +105087,62 @@
     "snapshot": [
       {
         "month": "2026-12",
-        "price": 96170.0,
+        "price": 95810.0,
         "contract": "CU2612"
       },
       {
         "month": "2027-01",
-        "price": 91540.0,
+        "price": 92180.0,
         "contract": "CU2701"
       },
       {
         "month": "2027-02",
-        "price": 90330.0,
+        "price": 90150.0,
         "contract": "CU2702"
       },
       {
         "month": "2027-03",
-        "price": 90200.0,
+        "price": 89870.0,
         "contract": "CU2703"
       },
       {
         "month": "2027-04",
-        "price": 90130.0,
+        "price": 89740.0,
         "contract": "CU2704"
       },
       {
         "month": "2027-05",
-        "price": 90080.0,
+        "price": 89630.0,
         "contract": "CU2705"
       },
       {
         "month": "2027-06",
-        "price": 89990.0,
+        "price": 89570.0,
         "contract": "CU2706"
       },
       {
         "month": "2027-07",
-        "price": 89930.0,
+        "price": 89520.0,
         "contract": "CU2707"
       },
       {
         "month": "2027-08",
-        "price": 89750.0,
+        "price": 89360.0,
         "contract": "CU2708"
       },
       {
         "month": "2027-09",
-        "price": 89660.0,
+        "price": 89250.0,
         "contract": "CU2709"
       },
       {
         "month": "2027-10",
-        "price": 89620.0,
+        "price": 89150.0,
         "contract": "CU2710"
       },
       {
         "month": "2027-11",
-        "price": 89560.0,
+        "price": 89110.0,
         "contract": "CU2711"
       }
     ],
@@ -106791,6 +106786,14 @@
         "m1_contract": "CU2612",
         "m3_contract": "CU2706",
         "spread": 6180.0
+      },
+      {
+        "date": "2026-12-11",
+        "m1_price": 95810.0,
+        "m3_price": 89570.0,
+        "m1_contract": "CU2612",
+        "m3_contract": "CU2706",
+        "spread": 6240.0
       }
     ],
     "inventory_history": [
@@ -106971,7 +106974,7 @@
       }
     ]
   },
-  "updated_at": "2026-12-05 04:04:51",
+  "updated_at": "2026-12-12 12:10:15",
   "gvz": [
     {
       "date": "2023-01-03",
@@ -107997,6 +108000,11 @@
       "date": "2026-12-01",
       "close": 29.3,
       "gld_volume": 42474300
+    },
+    {
+      "date": "2026-12-08",
+      "close": 29.64,
+      "gld_volume": 50285100
     }
   ],
   "ovx": [
@@ -109024,6 +109032,11 @@
       "date": "2026-12-01",
       "close": 43.73,
       "uso_volume": 10880300
+    },
+    {
+      "date": "2026-12-08",
+      "close": 38.65,
+      "uso_volume": 12350700
     }
   ]
 }
