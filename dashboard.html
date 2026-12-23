@@ -164,6 +164,18 @@
     .metric-change { font-size: 12px; margin-top: 8px; }
     .metric-change.positive { color: var(--green); }
     .metric-change.negative { color: var(--red); }
+    .percentile { margin-top: 10px; font-size: 12px; color: var(--text-muted); }
+    .percentile .pos { color: var(--green); }
+    .percentile .neg { color: var(--red); }
+    .percentile-span { float: right; }
+    .percentile-track {
+      position: relative; height: 6px; margin-top: 6px; border-radius: 3px;
+      background: linear-gradient(90deg, rgba(239,68,68,0.6) 0%, rgba(239,68,68,0.6) 10%, #3a3a3a 10%, #3a3a3a 90%, rgba(34,197,94,0.6) 90%, rgba(34,197,94,0.6) 100%);
+    }
+    .percentile-marker {
+      position: absolute; top: -3px; width: 4px; height: 12px; margin-left: -2px;
+      border-radius: 2px; background: var(--gold);
+    }
 
     /* Charts */
     .charts {
@@ -265,7 +277,7 @@
     <!-- 净持仓趋势 + 边际变化组合图 -->
     <div class="chart-card full">
       <div class="chart-title" id="title-combo">净持仓趋势与边际变化</div>
-      <div class="chart-subtitle">折线：净持仓水平 | 柱状：周度变化量（右轴）</div>
+      <div class="chart-subtitle" id="subtitle-combo">折线：净持仓水平 | 柱状：周度变化量（右轴）</div>
       <div class="chart-container tall"><canvas id="comboChart"></canvas></div>
     </div>
 
@@ -385,6 +397,32 @@
       green: { high: '#22c55e', low: 'rgba(34, 197, 94, 0.3)' },
       red:   { high: '#ef4444', low: 'rgba(239, 68, 68, 0.3)' },
     };
+    const quantile = (sorted, q) => {
+      const pos = (sorted.length - 1) * q;
+      const lo = Math.floor(pos), hi = Math.ceil(pos);
+      return sorted[lo] + (sorted[hi] - sorted[lo]) * (pos - lo);
+    };
+
+    // 历史分位基于该品种已保存的全部周度数据，与当前所选时间范围无关
+    function buildNetHistory(weeklyData) {
+      const sorted = weeklyData.map(d => d.mm_net).sort((a, b) => a - b);
+      return {
+        weeks: sorted.length,
+        since: weeklyData[0]?.date ?? '-',
+        p10: quantile(sorted, 0.1),
+        p50: quantile(sorted, 0.5),
+        p90: quantile(sorted, 0.9),
+        rankOf: v => (sorted.filter(x => x <= v).length / sorted.length) * 100,
+      };
+    }
+
+    const percentileLevel = p =>
+      p >= 90 ? { text: '极高', cls: 'pos' } :
+      p >= 75 ? { text: '偏高', cls: 'pos' } :
+      p <= 10 ? { text: '极低', cls: 'neg' } :
+      p <= 25 ? { text: '偏低', cls: 'neg' } :
+                { text: '中性', cls: '' };
+
     const medianBars = (values, median, color) => ({
       backgroundColor: values.map(v => v >= median ? BAR_COLORS[color].high : BAR_COLORS[color].low),
       borderColor: BAR_COLORS[color].high,
@@ -517,7 +555,11 @@
         prod_pct_change: prodPctChg
       };
 
-      return { name: commodity.name, name_en: commodity.name_en, summary, weekly_data: weekly };
+      const netHistory = buildNetHistory(commodity.weekly_data);
+      summary.mm_net_percentile = netHistory.rankOf(latest.mm_net);
+      summary.net_history = netHistory;
+
+      return { name: commodity.name, name_en: commodity.name_en, summary, weekly_data: weekly, netHistory };
     }
 
     function render() {
@@ -525,12 +567,12 @@
       if (!data) return;
       renderHeader(data);
       renderMetrics(data.summary);
-      renderCharts(data.weekly_data);
+      renderCharts(data.weekly_data, data.netHistory);
       renderGVZ(data.weekly_data);
       renderOVX(data.weekly_data);
       renderCopperCurve();
       renderSHFECopper();
-      renderTable(data.weekly_data);
+      renderTable(data.weekly_data, data.netHistory);
     }
 
     function renderHeader(data) {
@@ -556,12 +598,22 @@
         ? '绿色增仓 / 红色减仓 | 虚线为中位数 | 交易商 = Dealer/Intermediary（做市商）'
         : '绿色增仓 / 红色减仓 | 虚线为中位数 | Other Reportable = 除 Managed Money、生产商、Swap Dealer 以外的机构';
       document.getElementById('subtitle-change').textContent = changeSubtitle;
+      document.getElementById('subtitle-combo').textContent =
+        `折线：净持仓水平 | 柱状：周度变化量（右轴）| 虚线：${L.mm}净持仓历史 10/50/90 分位（${data.netHistory.since} 起 ${data.netHistory.weeks} 周）`;
+    }
+
+    function renderPercentileGauge(p, history) {
+      const level = percentileLevel(p);
+      return `<div class="percentile" title="当前净持仓在 ${history.since} 起 ${history.weeks} 周历史中的位置">
+        <div class="percentile-text">历史分位: <span class="${level.cls}">${p.toFixed(0)}%（${level.text}）</span><span class="percentile-span">${history.weeks}周</span></div>
+        <div class="percentile-track"><div class="percentile-marker" style="left:${p.toFixed(1)}%"></div></div>
+      </div>`;
     }
 
     function renderMetrics(s) {
       const L = getLabels();
       const cards = [
-        { label: `${L.mm}净持仓`, value: s.mm_net, change: s.mm_net_change, pct: s.mm_pct_change },
+        { label: `${L.mm}净持仓`, value: s.mm_net, change: s.mm_net_change, pct: s.mm_pct_change, percentile: s.mm_net_percentile, history: s.net_history },
         { label: `${L.prod}净持仓`, value: s.prod_net, change: s.prod_net_change, pct: s.prod_pct_change },
         { label: '未平仓合约', value: s.open_interest, change: s.oi_change },
         { label: `多空比(${L.mmRatio})`, value: s.long_short_ratio, isRatio: true }
@@ -574,15 +626,27 @@
           <div class="metric-label">${c.label}</div>
           <div class="metric-value${vClass}">${c.isRatio ? c.value : fmt(c.value)}</div>
           ${c.change !== undefined ? `<div class="metric-change${cClass}">周变化: ${fmtChg(c.change)}${pctText}</div>` : ''}
+          ${c.percentile != null ? renderPercentileGauge(c.percentile, c.history) : ''}
         </div>`;
       }).join('');
     }
 
-    function renderCharts(weeklyData) {
+    function renderCharts(weeklyData, netHistory) {
       const labels = weeklyData.map(d => d.date.slice(5));
       Object.values(charts).forEach(c => c.destroy());
       charts = {};
       const L = getLabels();
+      const percentileLine = (label, value, color) => ({
+        label: `${label} ${fmtAxis(Math.round(value))}`,
+        data: Array(labels.length).fill(value),
+        borderColor: color,
+        borderDash: [6, 4],
+        borderWidth: 1.5,
+        pointRadius: 0,
+        fill: false,
+        yAxisID: 'y',
+        order: 0,
+      });
 
       // 组合图：净持仓趋势 + 边际变化
       const mmChanges = weeklyData.map(d => d.mm_net_change);
@@ -620,6 +684,9 @@
               yAxisID: 'y1',
               order: 3
             },
+            percentileLine('历史90分位', netHistory.p90, '#22c55e'),
+            percentileLine('历史中位数', netHistory.p50, '#888888'),
+            percentileLine('历史10分位', netHistory.p10, '#ef4444'),
           ]
         },
         options: {
@@ -1266,24 +1333,27 @@
       }
     }
 
-    function renderTable(weeklyData) {
+    function renderTable(weeklyData, netHistory) {
       const rows = [...weeklyData].reverse();
       const L = getLabels();
       document.getElementById('dataTable').innerHTML = `
         <thead><tr>
           <th>日期</th>
-          <th class="num">${L.mm}净持仓</th><th class="num">周变化</th><th class="num">变化率</th>
+          <th class="num">${L.mm}净持仓</th><th class="num">周变化</th><th class="num">变化率</th><th class="num">历史分位</th>
           <th class="num">${L.prod}净持仓</th><th class="num">周变化</th>
           <th class="num">未平仓合约</th><th class="num">周变化</th>
         </tr></thead>
         <tbody>${rows.map((r, i) => {
           const prev = i < rows.length - 1 ? rows[i + 1] : r;
           const pctChg = r === prev ? 0 : pctChange(r.mm_net, prev.mm_net, prev.open_interest);
+          const rank = netHistory.rankOf(r.mm_net);
+          const level = percentileLevel(rank);
           return `<tr>
             <td>${r.date}</td>
             <td class="num">${fmt(r.mm_net)}</td>
             <td class="num ${r.mm_net_change > 0 ? 'pos' : r.mm_net_change < 0 ? 'neg' : ''}">${fmtChg(r.mm_net_change)}</td>
             <td class="num ${pctChg > 0 ? 'pos' : pctChg < 0 ? 'neg' : ''}">${fmtPct(pctChg)}</td>
+            <td class="num ${level.cls}">${rank.toFixed(0)}%</td>
             <td class="num">${fmt(r.prod_net)}</td>
             <td class="num ${r.prod_net_change > 0 ? 'pos' : r.prod_net_change < 0 ? 'neg' : ''}">${fmtChg(r.prod_net_change)}</td>
             <td class="num">${fmt(r.open_interest)}</td>
