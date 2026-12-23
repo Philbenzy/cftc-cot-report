@@ -374,6 +374,23 @@
     const fmtAxis = v => Math.abs(v) >= 1e6 ? (v/1e6).toFixed(1)+'M' : Math.abs(v) >= 1e3 ? (v/1e3).toFixed(0)+'K' : v;
     const fmtPct = n => n == null ? '-' : (n > 0 ? '+' : '') + n.toFixed(1) + '%';
 
+    // 上期净持仓不足未平仓合约 2% 时视为接近 0，百分比没有意义（如 19 → 786 会显示 +4036%）
+    const MIN_PCT_BASE_RATIO = 0.02;
+    const pctChange = (cur, prev, openInterest) =>
+      Math.abs(prev) < openInterest * MIN_PCT_BASE_RATIO ? null : ((cur - prev) / Math.abs(prev)) * 100;
+
+    // 低于中位数的柱子用同色半透明 + 实色描边，避免在深色卡片背景上消失
+    const BAR_COLORS = {
+      gold:  { high: '#FFD700', low: 'rgba(255, 215, 0, 0.3)' },
+      green: { high: '#22c55e', low: 'rgba(34, 197, 94, 0.3)' },
+      red:   { high: '#ef4444', low: 'rgba(239, 68, 68, 0.3)' },
+    };
+    const medianBars = (values, median, color) => ({
+      backgroundColor: values.map(v => v >= median ? BAR_COLORS[color].high : BAR_COLORS[color].low),
+      borderColor: BAR_COLORS[color].high,
+      borderWidth: 1,
+    });
+
     Chart.defaults.color = '#888';
     Chart.defaults.borderColor = '#333';
     Chart.defaults.font.family = "'JetBrains Mono', monospace";
@@ -484,8 +501,8 @@
 
       // 计算变化率
       const prev = weekly.length > 1 ? weekly[weekly.length - 2] : latest;
-      const mmPctChg   = prev.mm_net   !== 0 ? ((latest.mm_net   - prev.mm_net)   / Math.abs(prev.mm_net))   * 100 : 0;
-      const prodPctChg = prev.prod_net !== 0 ? ((latest.prod_net - prev.prod_net) / Math.abs(prev.prod_net)) * 100 : 0;
+      const mmPctChg   = pctChange(latest.mm_net,   prev.mm_net,   prev.open_interest);
+      const prodPctChg = pctChange(latest.prod_net, prev.prod_net, prev.open_interest);
 
       const summary = {
         latest_date: latest.date,
@@ -552,7 +569,7 @@
       document.getElementById('metrics').innerHTML = cards.map(c => {
         const vClass = c.isRatio ? '' : c.value > 0 ? ' positive' : c.value < 0 ? ' negative' : '';
         const cClass = c.change > 0 ? ' positive' : c.change < 0 ? ' negative' : '';
-        const pctText = c.pct !== undefined ? ` (${fmtPct(c.pct)})` : '';
+        const pctText = c.pct != null ? ` (${fmtPct(c.pct)})` : '';
         return `<div class="metric-card">
           <div class="metric-label">${c.label}</div>
           <div class="metric-value${vClass}">${c.isRatio ? c.value : fmt(c.value)}</div>
@@ -673,7 +690,7 @@
         data: {
           labels,
           datasets: [
-            { label: '未平仓合约', data: oiData, backgroundColor: oiData.map(v => v >= medianOI ? '#FFD700' : '#5c4a1f'), order: 2 },
+            { label: '未平仓合约', data: oiData, ...medianBars(oiData, medianOI, 'gold'), order: 2 },
             { label: '中位数 ' + fmtAxis(medianOI), data: Array(labels.length).fill(medianOI), type: 'line', borderColor: '#FFD700', borderDash: [8, 4], borderWidth: 3, pointRadius: 0, fill: false, order: 1 }
           ]
         },
@@ -705,8 +722,8 @@
         data: {
           labels: recentLabels,
           datasets: [
-            { label: `${L.mm}多头`, data: longData, backgroundColor: longData.map(v => v >= medianLong ? '#22c55e' : '#1a3d2b'), order: 2 },
-            { label: `${L.mm}空头`, data: shortData, backgroundColor: shortData.map(v => v >= medianShort ? '#ef4444' : '#3d1a1a'), order: 2 },
+            { label: `${L.mm}多头`, data: longData, ...medianBars(longData, medianLong, 'green'), order: 2 },
+            { label: `${L.mm}空头`, data: shortData, ...medianBars(shortData, medianShort, 'red'), order: 2 },
             { label: '多头中位数 ' + fmtAxis(medianLong), data: Array(recentLabels.length).fill(medianLong), type: 'line', borderColor: '#22c55e', borderDash: [8, 4], borderWidth: 2, pointRadius: 0, fill: false, order: 1 },
             { label: '空头中位数 ' + fmtAxis(medianShort), data: Array(recentLabels.length).fill(medianShort), type: 'line', borderColor: '#ef4444', borderDash: [8, 4], borderWidth: 2, pointRadius: 0, fill: false, order: 1 }
           ]
@@ -1261,7 +1278,7 @@
         </tr></thead>
         <tbody>${rows.map((r, i) => {
           const prev = i < rows.length - 1 ? rows[i + 1] : r;
-          const pctChg = prev.mm_net !== 0 ? ((r.mm_net - prev.mm_net) / Math.abs(prev.mm_net)) * 100 : 0;
+          const pctChg = r === prev ? 0 : pctChange(r.mm_net, prev.mm_net, prev.open_interest);
           return `<tr>
             <td>${r.date}</td>
             <td class="num">${fmt(r.mm_net)}</td>
@@ -1285,11 +1302,25 @@
       return [];
     }
 
+    function renderOverviewHeader(commodities) {
+      const overviewName = currentMode === 'metals_overview' ? '金属总览' : '农产品总览';
+      document.getElementById('pageTitle').textContent = `CFTC COT Report - ${overviewName}`;
+      document.getElementById('pageSubtitle').textContent =
+        `Commitments of Traders | ${commodities.length} 个品种 · 未平仓合约（近1年）与管理基金多空对比（近12周）`;
+      const latestDate = commodities
+        .map(c => ALL_DATA.commodities[c.code]?.summary?.latest_date)
+        .filter(Boolean)
+        .sort()
+        .pop() || '-';
+      document.getElementById('updateTime').innerHTML = `<div>最新数据: ${latestDate}</div><div>更新时间: ${ALL_DATA.updated_at}</div>`;
+    }
+
     function renderOverview() {
       Object.values(overviewCharts).forEach(c => c.destroy());
       overviewCharts = {};
 
       const commodities = getOverviewCommodities();
+      renderOverviewHeader(commodities);
       const grid = document.getElementById('overviewGrid');
 
       grid.innerHTML = commodities.map(c => `
@@ -1330,7 +1361,7 @@
           data: {
             labels: oiLabels,
             datasets: [
-              { label: '未平仓合约', data: oiData, backgroundColor: oiData.map(v => v >= medianOI ? '#FFD700' : '#5c4a1f'), order: 2 },
+              { label: '未平仓合约', data: oiData, ...medianBars(oiData, medianOI, 'gold'), order: 2 },
               { label: '中位数 ' + fmtAxis(medianOI), data: Array(oiLabels.length).fill(medianOI), type: 'line', borderColor: '#FFD700', borderDash: [8, 4], borderWidth: 2, pointRadius: 0, fill: false, order: 1 }
             ]
           },
@@ -1352,8 +1383,8 @@
           data: {
             labels: recentLabels,
             datasets: [
-              { label: '多头', data: longData,  backgroundColor: longData.map(v  => v  >= medianLong  ? '#22c55e' : '#1a3d2b'), order: 2 },
-              { label: '空头', data: shortData, backgroundColor: shortData.map(v => v >= medianShort ? '#ef4444' : '#3d1a1a'), order: 2 },
+              { label: '多头', data: longData,  ...medianBars(longData,  medianLong,  'green'), order: 2 },
+              { label: '空头', data: shortData, ...medianBars(shortData, medianShort, 'red'),   order: 2 },
               { label: '多头中位数', data: Array(recent.length).fill(medianLong),  type: 'line', borderColor: '#22c55e', borderDash: [8, 4], borderWidth: 2, pointRadius: 0, fill: false, order: 1 },
               { label: '空头中位数', data: Array(recent.length).fill(medianShort), type: 'line', borderColor: '#ef4444', borderDash: [8, 4], borderWidth: 2, pointRadius: 0, fill: false, order: 1 }
             ]
