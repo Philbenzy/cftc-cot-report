@@ -222,6 +222,49 @@
     .num { text-align: right; font-family: 'JetBrains Mono', monospace; }
     .pos { color: var(--green); }
     .neg { color: var(--red); }
+
+    /* Overview summary */
+    .summary-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 20px;
+      margin-bottom: 24px;
+      overflow-x: auto;
+    }
+    .summary-hint { font-size: 11px; color: var(--text-muted); margin: -12px 0 16px; }
+    .summary-table th.sortable { cursor: pointer; user-select: none; white-space: nowrap; }
+    .summary-table th.sortable:hover { color: var(--text); }
+    .summary-table th .sort-arrow { color: var(--gold); margin-left: 4px; }
+    .summary-table tbody tr { cursor: pointer; }
+    .summary-table td { padding: 10px 14px; white-space: nowrap; }
+    .summary-table .name-cell { font-weight: 600; }
+    .summary-table .name-cell span { display: block; font-size: 11px; font-weight: 400; color: var(--text-muted); }
+    .heat { text-align: center; font-family: 'JetBrains Mono', monospace; border-radius: 4px; }
+    .signal { font-size: 12px; padding: 3px 8px; border-radius: 4px; border: 1px solid var(--border); color: var(--text-muted); }
+    .signal.short-crowded { color: var(--red); border-color: rgba(239,68,68,0.5); }
+    .signal.long-crowded { color: var(--green); border-color: rgba(34,197,94,0.5); }
+    .ov-details > summary {
+      cursor: pointer; color: var(--text-muted); font-size: 13px; padding: 10px 0; margin-bottom: 16px;
+      border-top: 1px solid var(--border);
+    }
+    .ov-details > summary:hover { color: var(--gold); }
+
+    .back-link {
+      display: inline-block; margin-bottom: 6px; font-size: 12px; color: var(--text-muted);
+      text-decoration: none; cursor: pointer;
+    }
+    .back-link:hover { color: var(--gold); }
+
+    /* Detail table collapse */
+    .table-card.expanded { max-height: 70vh; overflow: auto; }
+    .table-card.expanded th { position: sticky; top: 0; z-index: 1; }
+    .table-toggle {
+      display: block; width: 100%; margin-top: 12px; padding: 10px;
+      background: transparent; border: 1px dashed var(--border); border-radius: 6px;
+      color: var(--text-muted); font-family: inherit; font-size: 13px; cursor: pointer;
+    }
+    .table-toggle:hover { border-color: var(--gold-dark); color: var(--gold); }
   </style>
 </head>
 <body>
@@ -264,6 +307,7 @@
 
   <header class="header">
     <div>
+      <a class="back-link" id="backLink" style="display:none"></a>
       <h1 class="title" id="pageTitle">CFTC COT Report</h1>
       <p class="subtitle" id="pageSubtitle">Commitments of Traders</p>
     </div>
@@ -351,15 +395,24 @@
     </div>
   </div>
 
-  <div class="table-card">
+  <div class="table-card" id="tableCard">
     <div class="chart-title" id="title-table">周度持仓变化明细</div>
     <table id="dataTable"></table>
   </div>
+  <button class="table-toggle" id="tableToggle"></button>
   </div><!-- /mainContent -->
 
   <!-- Overview Section -->
   <div id="overviewSection" style="display:none">
-    <div id="overviewGrid" class="overview-grid"></div>
+    <div class="summary-card">
+      <div class="chart-title">持仓位置速览</div>
+      <div class="summary-hint" id="summaryHint"></div>
+      <table class="summary-table" id="summaryTable"></table>
+    </div>
+    <details class="ov-details" id="ovDetails">
+      <summary id="ovDetailsSummary">展开各品种图表</summary>
+      <div id="overviewGrid" class="overview-grid"></div>
+    </details>
   </div>
 
   <script>
@@ -370,6 +423,14 @@
     let currentCategory = 'all'; // 'all' | 'metals' | 'energy' | 'agri'
     let charts = {};
     let overviewCharts = {};
+    let overviewSort = { key: null, dir: 1 };
+    let tableExpanded = false;
+    let backTarget = null;
+    const MODES = ['cot', 'tff', 'metals_overview', 'agri_overview'];
+    const WEEK_OPTIONS = [13, 26, 52, 156];
+    const TABLE_PREVIEW_ROWS = 12;
+    const isOverviewMode = mode => mode.endsWith('_overview');
+    const overviewName = mode => mode === 'metals_overview' ? '金属总览' : '农产品总览';
 
     function getLabels() {
       return currentMode === 'tff' ? {
@@ -416,6 +477,7 @@
       };
     }
 
+    const rankIn = (values, v) => (values.filter(x => x <= v).length / values.length) * 100;
     const percentileLevel = p =>
       p >= 90 ? { text: '极高', cls: 'pos' } :
       p >= 75 ? { text: '偏高', cls: 'pos' } :
@@ -451,6 +513,57 @@
         ALL_DATA = FALLBACK_DATA;
       }
       initUI();
+      if (!applyHash()) render();
+    }
+
+    // 地址栏形如 #cot/gold/52、#tff/euro/156、#metals_overview，可直接分享或刷新保留
+    function currentHash() {
+      return isOverviewMode(currentMode) ? `#${currentMode}` : `#${currentMode}/${currentCommodity}/${currentWeeks}`;
+    }
+
+    function writeHash() {
+      const hash = currentHash();
+      if (location.hash === hash) return;
+      const state = { backTarget };
+      if (location.hash) history.pushState(state, '', hash);
+      else history.replaceState(state, '', hash);
+    }
+
+    function applyHash() {
+      const [mode, code, weeks] = decodeURIComponent(location.hash.slice(1)).split('/');
+      if (!MODES.includes(mode)) return false;
+      if (WEEK_OPTIONS.includes(Number(weeks))) setWeeks(Number(weeks));
+      setMode(mode, code);
+      return true;
+    }
+
+    function setWeeks(weeks) {
+      currentWeeks = weeks;
+      document.querySelectorAll('.time-btn').forEach(b => b.classList.toggle('active', Number(b.dataset.weeks) === weeks));
+    }
+
+    function setMode(mode, commodity) {
+      currentMode = mode;
+      document.querySelectorAll('.mode-btn').forEach(b => b.classList.toggle('active', b.dataset.mode === mode));
+
+      const isOverview = isOverviewMode(mode);
+      document.getElementById('mainContent').style.display = isOverview ? 'none' : '';
+      document.getElementById('overviewSection').style.display = isOverview ? '' : 'none';
+      document.getElementById('commodityGroup').style.display = isOverview ? 'none' : '';
+      document.getElementById('timeGroup').style.display = isOverview ? 'none' : '';
+
+      if (isOverview) {
+        backTarget = null;
+        document.getElementById('categoryGroup').style.display = 'none';
+        renderOverview();
+        return;
+      }
+      currentCategory = 'all';
+      document.querySelectorAll('.cat-btn').forEach(b => b.classList.toggle('active', b.dataset.cat === 'all'));
+      document.getElementById('categoryGroup').style.display = mode === 'tff' ? 'none' : '';
+      const list = (mode === 'tff' ? ALL_DATA.tff_instrument_list : ALL_DATA.commodity_list) || [];
+      currentCommodity = list.some(c => c.code === commodity) ? commodity : (list[0]?.code ?? '');
+      rebuildSelect();
       render();
     }
 
@@ -461,42 +574,23 @@
       select.addEventListener('change', e => { currentCommodity = e.target.value; render(); });
 
       document.querySelectorAll('.time-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          document.querySelectorAll('.time-btn').forEach(b => b.classList.remove('active'));
-          btn.classList.add('active');
-          currentWeeks = parseInt(btn.dataset.weeks);
-          render();
-        });
+        btn.addEventListener('click', () => { setWeeks(Number(btn.dataset.weeks)); render(); });
       });
 
       document.querySelectorAll('.mode-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
-          btn.classList.add('active');
-          currentMode = btn.dataset.mode;
+        btn.addEventListener('click', () => { backTarget = null; setMode(btn.dataset.mode); });
+      });
 
-          const isOverview = currentMode === 'metals_overview' || currentMode === 'agri_overview';
-          document.getElementById('mainContent').style.display = isOverview ? 'none' : '';
-          document.getElementById('overviewSection').style.display = isOverview ? '' : 'none';
-          document.getElementById('commodityGroup').style.display = isOverview ? 'none' : '';
-          document.getElementById('timeGroup').style.display = isOverview ? 'none' : '';
+      window.addEventListener('popstate', e => { backTarget = e.state?.backTarget ?? null; applyHash(); });
 
-          if (isOverview) {
-            document.getElementById('categoryGroup').style.display = 'none';
-            renderOverview();
-          } else {
-            currentCategory = 'all';
-            document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
-            document.querySelector('.cat-btn[data-cat="all"]').classList.add('active');
-            document.getElementById('categoryGroup').style.display = currentMode === 'tff' ? 'none' : '';
-            const list = currentMode === 'tff'
-              ? ALL_DATA.tff_instrument_list
-              : ALL_DATA.commodity_list;
-            currentCommodity = list.length ? list[0].code : '';
-            rebuildSelect();
-            render();
-          }
-        });
+      document.getElementById('tableToggle').addEventListener('click', () => {
+        tableExpanded = !tableExpanded;
+        const data = getCurrentData();
+        if (data) renderTable(data.weekly_data, data.netHistory);
+      });
+
+      document.getElementById('ovDetails').addEventListener('toggle', e => {
+        if (e.target.open) renderOverviewCharts(getOverviewCommodities());
       });
 
       document.querySelectorAll('.cat-btn').forEach(btn => {
@@ -559,6 +653,11 @@
       summary.mm_net_percentile = netHistory.rankOf(latest.mm_net);
       summary.net_history = netHistory;
 
+      const ratioOf = d => d.mm_long / Math.max(d.mm_short, 1);
+      const ratios = commodity.weekly_data.map(ratioOf);
+      summary.ratio_change = ratioOf(latest) - ratioOf(prev);
+      summary.ratio_percentile = rankIn(ratios, ratioOf(latest));
+
       return { name: commodity.name, name_en: commodity.name_en, summary, weekly_data: weekly, netHistory };
     }
 
@@ -573,10 +672,17 @@
       renderCopperCurve();
       renderSHFECopper();
       renderTable(data.weekly_data, data.netHistory);
+      writeHash();
     }
 
     function renderHeader(data) {
       const L = getLabels();
+      const back = document.getElementById('backLink');
+      back.style.display = backTarget ? '' : 'none';
+      if (backTarget) {
+        back.textContent = `← 返回${overviewName(backTarget)}`;
+        back.href = `#${backTarget}`;
+      }
       document.getElementById('pageTitle').textContent = `CFTC ${L.reportName} - ${data.name_en}`;
       const timeText = currentWeeks === 13 ? '3个月' : currentWeeks === 26 ? '6个月' : currentWeeks === 52 ? '1年' : '3年';
       document.getElementById('pageSubtitle').textContent = `${L.reportDesc} | 近${timeText}持仓数据分析`;
@@ -616,7 +722,8 @@
         { label: `${L.mm}净持仓`, value: s.mm_net, change: s.mm_net_change, pct: s.mm_pct_change, percentile: s.mm_net_percentile, history: s.net_history },
         { label: `${L.prod}净持仓`, value: s.prod_net, change: s.prod_net_change, pct: s.prod_pct_change },
         { label: '未平仓合约', value: s.open_interest, change: s.oi_change },
-        { label: `多空比(${L.mmRatio})`, value: s.long_short_ratio, isRatio: true }
+        { label: `多空比(${L.mmRatio})`, value: s.long_short_ratio, isRatio: true,
+          ratioChange: s.ratio_change, percentile: s.ratio_percentile, history: s.net_history }
       ];
       document.getElementById('metrics').innerHTML = cards.map(c => {
         const vClass = c.isRatio ? '' : c.value > 0 ? ' positive' : c.value < 0 ? ' negative' : '';
@@ -626,6 +733,7 @@
           <div class="metric-label">${c.label}</div>
           <div class="metric-value${vClass}">${c.isRatio ? c.value : fmt(c.value)}</div>
           ${c.change !== undefined ? `<div class="metric-change${cClass}">周变化: ${fmtChg(c.change)}${pctText}</div>` : ''}
+          ${c.ratioChange !== undefined ? `<div class="metric-change ${c.ratioChange > 0 ? 'positive' : c.ratioChange < 0 ? 'negative' : ''}">周变化: ${c.ratioChange > 0 ? '+' : ''}${c.ratioChange.toFixed(2)}</div>` : ''}
           ${c.percentile != null ? renderPercentileGauge(c.percentile, c.history) : ''}
         </div>`;
       }).join('');
@@ -1334,7 +1442,13 @@
     }
 
     function renderTable(weeklyData, netHistory) {
-      const rows = [...weeklyData].reverse();
+      const allRows = [...weeklyData].reverse();
+      const collapsible = allRows.length > TABLE_PREVIEW_ROWS;
+      const rows = tableExpanded || !collapsible ? allRows : allRows.slice(0, TABLE_PREVIEW_ROWS);
+      const toggle = document.getElementById('tableToggle');
+      toggle.style.display = collapsible ? '' : 'none';
+      toggle.textContent = tableExpanded ? '收起，只看最近 12 周' : `展开全部 ${allRows.length} 周`;
+      document.getElementById('tableCard').classList.toggle('expanded', tableExpanded && collapsible);
       const L = getLabels();
       document.getElementById('dataTable').innerHTML = `
         <thead><tr>
@@ -1344,7 +1458,7 @@
           <th class="num">未平仓合约</th><th class="num">周变化</th>
         </tr></thead>
         <tbody>${rows.map((r, i) => {
-          const prev = i < rows.length - 1 ? rows[i + 1] : r;
+          const prev = i < allRows.length - 1 ? allRows[i + 1] : r;
           const pctChg = r === prev ? 0 : pctChange(r.mm_net, prev.mm_net, prev.open_interest);
           const rank = netHistory.rankOf(r.mm_net);
           const level = percentileLevel(rank);
@@ -1373,10 +1487,10 @@
     }
 
     function renderOverviewHeader(commodities) {
-      const overviewName = currentMode === 'metals_overview' ? '金属总览' : '农产品总览';
-      document.getElementById('pageTitle').textContent = `CFTC COT Report - ${overviewName}`;
+      document.getElementById('backLink').style.display = 'none';
+      document.getElementById('pageTitle').textContent = `CFTC COT Report - ${overviewName(currentMode)}`;
       document.getElementById('pageSubtitle').textContent =
-        `Commitments of Traders | ${commodities.length} 个品种 · 未平仓合约（近1年）与管理基金多空对比（近12周）`;
+        `Commitments of Traders | ${commodities.length} 个品种 · 管理基金持仓位置速览`;
       const latestDate = commodities
         .map(c => ALL_DATA.commodities[c.code]?.summary?.latest_date)
         .filter(Boolean)
@@ -1385,12 +1499,135 @@
       document.getElementById('updateTime').innerHTML = `<div>最新数据: ${latestDate}</div><div>更新时间: ${ALL_DATA.updated_at}</div>`;
     }
 
+    // 所有分位都基于该品种已保存的全部周度数据
+    function instrumentStats(code, info) {
+      const w = ALL_DATA.commodities[code].weekly_data;
+      const cur = w[w.length - 1];
+      const prev = w.length > 1 ? w[w.length - 2] : cur;
+      const col = key => w.map(d => d[key]);
+      const netRatio = d => d.mm_net / Math.max(d.open_interest, 1);
+      const stats = {
+        code, name: info.name, name_en: info.name_en,
+        date: cur.date, weeks: w.length,
+        net: cur.mm_net,
+        netChange: cur.mm_net - prev.mm_net,
+        netPct: rankIn(col('mm_net'), cur.mm_net),
+        longPct: rankIn(col('mm_long'), cur.mm_long),
+        shortPct: rankIn(col('mm_short'), cur.mm_short),
+        ratioPct: rankIn(w.map(netRatio), netRatio(cur)),
+        oiPct: rankIn(col('open_interest'), cur.open_interest),
+        spark: w.slice(-52).map(d => d.mm_net),
+      };
+      stats.signal = stats.shortPct >= 90 && stats.netPct <= 20 ? { text: '空头拥挤', cls: 'short-crowded' }
+        : stats.longPct >= 90 && stats.netPct >= 80 ? { text: '多头拥挤', cls: 'long-crowded' }
+        : stats.netPct <= 10 ? { text: '净持仓极低', cls: 'short-crowded' }
+        : stats.netPct >= 90 ? { text: '净持仓极高', cls: 'long-crowded' }
+        : null;
+      return stats;
+    }
+
+    // 净持仓类用红绿发散色（低=红，高=绿），多空总量和未平仓合约只看高低，用金色深浅
+    function heatCell(p, diverging) {
+      let bg;
+      if (diverging) {
+        const strength = Math.abs(p - 50) / 50;
+        bg = p >= 50 ? `rgba(34, 197, 94, ${(strength * 0.55).toFixed(2)})` : `rgba(239, 68, 68, ${(strength * 0.55).toFixed(2)})`;
+      } else {
+        bg = `rgba(255, 215, 0, ${(p / 100 * 0.45).toFixed(2)})`;
+      }
+      return `<td class="heat" style="background:${bg}">${p.toFixed(0)}%</td>`;
+    }
+
+    function sparkline(values) {
+      const w = 120, h = 28;
+      const min = Math.min(...values, 0), max = Math.max(...values, 0);
+      const span = max - min || 1;
+      const x = i => (i / (values.length - 1)) * w;
+      const y = v => h - ((v - min) / span) * h;
+      const points = values.map((v, i) => `${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(' ');
+      const last = values[values.length - 1];
+      return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">
+        <line x1="0" x2="${w}" y1="${y(0).toFixed(1)}" y2="${y(0).toFixed(1)}" stroke="#444" stroke-dasharray="2 2"/>
+        <polyline points="${points}" fill="none" stroke="#FFD700" stroke-width="1.5"/>
+        <circle cx="${w}" cy="${y(last).toFixed(1)}" r="2.5" fill="${last >= 0 ? '#22c55e' : '#ef4444'}"/>
+      </svg>`;
+    }
+
+    const SUMMARY_COLUMNS = [
+      { key: 'name',      label: '品种' },
+      { key: 'net',       label: '管理基金净持仓', num: true },
+      { key: 'netChange', label: '周变化', num: true },
+      { key: 'netPct',    label: '净持仓分位' },
+      { key: 'ratioPct',  label: '净持仓/OI 分位' },
+      { key: 'longPct',   label: '多头总量分位' },
+      { key: 'shortPct',  label: '空头总量分位' },
+      { key: 'oiPct',     label: '未平仓分位' },
+      { key: null,        label: '近52周净持仓' },
+      { key: 'signal',    label: '提示' },
+    ];
+
+    function renderSummaryTable(commodities) {
+      let stats = commodities.filter(c => ALL_DATA.commodities[c.code]).map(c => instrumentStats(c.code, c));
+      if (overviewSort.key) {
+        const val = s => overviewSort.key === 'signal' ? (s.signal ? 0 : 1) : s[overviewSort.key];
+        stats = [...stats].sort((a, b) => {
+          const va = val(a), vb = val(b);
+          return (typeof va === 'string' ? va.localeCompare(vb) : va - vb) * overviewSort.dir;
+        });
+      }
+      const minWeeks = Math.min(...stats.map(s => s.weeks));
+      document.getElementById('summaryHint').textContent =
+        `分位 = 当前值在该品种全部历史周数据中的位置（多数品种 156 周${minWeeks < 156 ? `，最少 ${minWeeks} 周` : ''}）| 点击表头排序，点击行进入详情`;
+
+      const table = document.getElementById('summaryTable');
+      table.innerHTML = `
+        <thead><tr>${SUMMARY_COLUMNS.map(col => {
+          const arrow = col.key && overviewSort.key === col.key ? `<span class="sort-arrow">${overviewSort.dir > 0 ? '↑' : '↓'}</span>` : '';
+          return `<th class="${col.key ? 'sortable' : ''} ${col.num ? 'num' : ''}" data-key="${col.key ?? ''}">${col.label}${arrow}</th>`;
+        }).join('')}</tr></thead>
+        <tbody>${stats.map(s => `
+          <tr data-code="${s.code}">
+            <td class="name-cell">${s.name}<span>${s.name_en}</span></td>
+            <td class="num ${s.net > 0 ? 'pos' : s.net < 0 ? 'neg' : ''}">${fmt(s.net)}</td>
+            <td class="num ${s.netChange > 0 ? 'pos' : s.netChange < 0 ? 'neg' : ''}">${fmtChg(s.netChange)}</td>
+            ${heatCell(s.netPct, true)}
+            ${heatCell(s.ratioPct, true)}
+            ${heatCell(s.longPct, false)}
+            ${heatCell(s.shortPct, false)}
+            ${heatCell(s.oiPct, false)}
+            <td>${sparkline(s.spark)}</td>
+            <td>${s.signal ? `<span class="signal ${s.signal.cls}">${s.signal.text}</span>` : ''}</td>
+          </tr>`).join('')}</tbody>`;
+
+      table.querySelectorAll('th.sortable').forEach(th => th.addEventListener('click', () => {
+        const key = th.dataset.key;
+        overviewSort = overviewSort.key === key ? { key, dir: -overviewSort.dir } : { key, dir: key === 'name' ? 1 : -1 };
+        renderSummaryTable(commodities);
+      }));
+      table.querySelectorAll('tbody tr').forEach(tr => tr.addEventListener('click', () => {
+        backTarget = currentMode;
+        setMode('cot', tr.dataset.code);
+        window.scrollTo({ top: 0 });
+      }));
+    }
+
     function renderOverview() {
       Object.values(overviewCharts).forEach(c => c.destroy());
       overviewCharts = {};
 
       const commodities = getOverviewCommodities();
       renderOverviewHeader(commodities);
+      renderSummaryTable(commodities);
+      writeHash();
+      document.getElementById('ovDetailsSummary').textContent =
+        `展开各品种图表（${commodities.length} 个品种：未平仓合约近1年、管理基金多空对比近12周）`;
+      const details = document.getElementById('ovDetails');
+      if (details.open) renderOverviewCharts(commodities);
+    }
+
+    function renderOverviewCharts(commodities) {
+      Object.values(overviewCharts).forEach(c => c.destroy());
+      overviewCharts = {};
       const grid = document.getElementById('overviewGrid');
 
       grid.innerHTML = commodities.map(c => `
