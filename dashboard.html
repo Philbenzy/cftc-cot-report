@@ -433,6 +433,57 @@
     Chart.defaults.borderColor = '#333';
     Chart.defaults.font.family = "'JetBrains Mono', monospace";
 
+    // 周度图的横轴标签是完整日期 YYYY-MM-DD：刻度只显示 MM-DD，跨年处画虚线并标年份，悬停提示显示完整日期
+    const YEAR_TAG_HEIGHT = 18;
+    const yearMarkers = {
+      id: 'yearMarkers',
+      beforeDatasetsDraw(chart) {
+        const labels = chart.data.labels;
+        const x = chart.scales.x;
+        if (!labels?.length || !x) return;
+        const { top, bottom, left } = chart.chartArea;
+        const ctx = chart.ctx;
+        const yearOf = i => String(labels[i]).slice(0, 4);
+        const tag = (text, px) => {
+          const w = ctx.measureText(text).width + 8;
+          ctx.fillStyle = '#111';
+          ctx.fillRect(px, top - YEAR_TAG_HEIGHT, w, YEAR_TAG_HEIGHT - 2);
+          ctx.fillStyle = '#aaa';
+          ctx.fillText(text, px + 4, top - YEAR_TAG_HEIGHT + 2);
+        };
+        const boundaries = [];
+        for (let i = 1; i < labels.length; i++) {
+          if (yearOf(i) !== yearOf(i - 1)) {
+            boundaries.push({ px: (x.getPixelForValue(i - 1) + x.getPixelForValue(i)) / 2, year: yearOf(i) });
+          }
+        }
+        ctx.save();
+        ctx.font = "11px 'JetBrains Mono', monospace";
+        ctx.textBaseline = 'top';
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.28)';
+        ctx.setLineDash([4, 4]);
+        boundaries.forEach(({ px }) => {
+          ctx.beginPath();
+          ctx.moveTo(px, top);
+          ctx.lineTo(px, bottom);
+          ctx.stroke();
+        });
+        ctx.setLineDash([]);
+        if (!boundaries.length || boundaries[0].px - left > 48) tag(yearOf(0), left + 2);
+        boundaries.forEach(({ px, year }) => tag(year, px + 2));
+        ctx.restore();
+      }
+    };
+
+    function dateChart(canvas, config) {
+      config.plugins = [...(config.plugins || []), yearMarkers];
+      const scales = (config.options.scales ??= {});
+      const x = (scales.x ??= {});
+      x.ticks = { ...x.ticks, callback(value) { return String(this.getLabelForValue(value)).slice(5); } };
+      config.options.layout = { ...config.options.layout, padding: { top: YEAR_TAG_HEIGHT + 2 } };
+      return new Chart(canvas, config);
+    }
+
     const DATA_URL = 'https://raw.githubusercontent.com/Philbenzy/cftc-cot-report/main/data/cot_data.json';
 
     async function loadData() {
@@ -632,7 +683,7 @@
     }
 
     function renderCharts(weeklyData, netHistory) {
-      const labels = weeklyData.map(d => d.date.slice(5));
+      const labels = weeklyData.map(d => d.date);
       Object.values(charts).forEach(c => c.destroy());
       charts = {};
       const L = getLabels();
@@ -650,7 +701,7 @@
 
       // 组合图：净持仓趋势 + 边际变化
       const mmChanges = weeklyData.map(d => d.mm_net_change);
-      charts.combo = new Chart(document.getElementById('comboChart'), {
+      charts.combo = dateChart(document.getElementById('comboChart'), {
         type: 'line',
         data: {
           labels,
@@ -705,7 +756,7 @@
       // Other Reportable 净持仓变化
       const otherNetChanges = weeklyData.map(d => d.other_net_change ?? 0);
       const otherNetData    = weeklyData.map(d => d.other_net);
-      charts.change = new Chart(document.getElementById('changeChart'), {
+      charts.change = dateChart(document.getElementById('changeChart'), {
         type: 'bar',
         data: {
           labels,
@@ -752,7 +803,7 @@
       const sortedOI = [...oiData].sort((a, b) => a - b);
       const midIdx = Math.floor(sortedOI.length / 2);
       const medianOI = sortedOI.length % 2 === 0 ? (sortedOI[midIdx - 1] + sortedOI[midIdx]) / 2 : sortedOI[midIdx];
-      charts.oi = new Chart(document.getElementById('oiChart'), {
+      charts.oi = dateChart(document.getElementById('oiChart'), {
         type: 'bar',
         data: {
           labels,
@@ -771,7 +822,7 @@
 
       // 多空对比
       const recent = weeklyData.slice(-12);
-      const recentLabels = recent.map(d => d.date.slice(5));
+      const recentLabels = recent.map(d => d.date);
 
       // 计算近12周多头、空头中位数
       const calcMedian = arr => {
@@ -784,7 +835,7 @@
       const medianLong = calcMedian(longData);
       const medianShort = calcMedian(shortData);
 
-      charts.compare = new Chart(document.getElementById('compareChart'), {
+      charts.compare = dateChart(document.getElementById('compareChart'), {
         type: 'bar',
         data: {
           labels: recentLabels,
@@ -818,7 +869,7 @@
       ALL_DATA.gvz.forEach(d => { if (d.gld_volume != null) gldVolMap[d.date] = d.gld_volume; });
 
       const aligned = weeklyData.map(d => ({
-        date: d.date.slice(5),
+        date: d.date,
         mm_net: d.mm_net,
         gvz: gvzMap[d.date] ?? null,
         gld_volume: gldVolMap[d.date] ?? null
@@ -841,7 +892,7 @@
 
       const L = getLabels();
       // 图1：GVZ vs 净持仓双轴
-      charts.gvzCombo = new Chart(document.getElementById('gvzComboChart'), {
+      charts.gvzCombo = dateChart(document.getElementById('gvzComboChart'), {
         type: 'line',
         data: {
           labels: aligned.map(d => d.date),
@@ -880,7 +931,7 @@
       });
 
       // 图2：GVZ 独立走势 + GLD 成交量
-      charts.gvz = new Chart(document.getElementById('gvzChart'), {
+      charts.gvz = dateChart(document.getElementById('gvzChart'), {
         type: 'line',
         data: {
           labels: aligned.map(d => d.date),
@@ -983,10 +1034,10 @@
 
       const L = getLabels();
       // 图1：OVX vs 净持仓双轴
-      charts.ovxCombo = new Chart(document.getElementById('ovxComboChart'), {
+      charts.ovxCombo = dateChart(document.getElementById('ovxComboChart'), {
         type: 'line',
         data: {
-          labels: aligned.map(d => d.date.slice(5)),
+          labels: aligned.map(d => d.date),
           datasets: [
             {
               label: `${L.mm}净持仓`,
@@ -1027,7 +1078,7 @@
       });
 
       // 图2：OVX 独立走势 + USO 成交量
-      charts.ovx = new Chart(document.getElementById('ovxChart'), {
+      charts.ovx = dateChart(document.getElementById('ovxChart'), {
         type: 'line',
         data: {
           labels: aligned.map(d => d.date),
@@ -1143,10 +1194,10 @@
       // 图2：M1-M3 历史价差
       if (spreadHistory.length) {
         const spreads = spreadHistory.map(d => d.spread);
-        charts.copperSpread = new Chart(document.getElementById('copperSpreadChart'), {
+        charts.copperSpread = dateChart(document.getElementById('copperSpreadChart'), {
           type: 'bar',
           data: {
-            labels: spreadHistory.map(d => d.date.slice(5)),
+            labels: spreadHistory.map(d => d.date),
             datasets: [
               {
                 label: 'M1-M3 价差 (USD/lb)',
@@ -1244,10 +1295,10 @@
       // 图2：季度价差历史
       if (spreads.length) {
         const sv = spreads.map(d => d.spread);
-        charts.shfeSpread = new Chart(document.getElementById('shfeSpreadChart'), {
+        charts.shfeSpread = dateChart(document.getElementById('shfeSpreadChart'), {
           type: 'bar',
           data: {
-            labels: spreads.map(d => d.date.slice(5)),
+            labels: spreads.map(d => d.date),
             datasets: [
               {
                 label: 'M1Q-M3Q 价差 (CNY/吨)',
@@ -1291,10 +1342,10 @@
       if (inv.length) {
         const totals  = inv.map(d => d.total);
         const median  = [...totals].sort((a,b)=>a-b)[Math.floor(totals.length/2)];
-        charts.shfeInventory = new Chart(document.getElementById('shfeInventoryChart'), {
+        charts.shfeInventory = dateChart(document.getElementById('shfeInventoryChart'), {
           type: 'bar',
           data: {
-            labels: inv.map(d => d.date.slice(5)),
+            labels: inv.map(d => d.date),
             datasets: [
               {
                 label: '注册仓单量 (吨)',
@@ -1423,10 +1474,10 @@
         const yearly = commodity.weekly_data.slice(-52);
 
         // 未平仓合约量（近52周）
-        const oiLabels = yearly.map(d => d.date.slice(5));
+        const oiLabels = yearly.map(d => d.date);
         const oiData = yearly.map(d => d.open_interest);
         const medianOI = calcMedian(oiData);
-        overviewCharts[`oi_${c.code}`] = new Chart(document.getElementById(`ov_oi_${c.code}`), {
+        overviewCharts[`oi_${c.code}`] = dateChart(document.getElementById(`ov_oi_${c.code}`), {
           type: 'bar',
           data: {
             labels: oiLabels,
@@ -1447,8 +1498,8 @@
         const shortData = recent.map(d => d.mm_short);
         const medianLong  = calcMedian(longData);
         const medianShort = calcMedian(shortData);
-        const recentLabels = recent.map(d => d.date.slice(5));
-        overviewCharts[`cmp_${c.code}`] = new Chart(document.getElementById(`ov_cmp_${c.code}`), {
+        const recentLabels = recent.map(d => d.date);
+        overviewCharts[`cmp_${c.code}`] = dateChart(document.getElementById(`ov_cmp_${c.code}`), {
           type: 'bar',
           data: {
             labels: recentLabels,
